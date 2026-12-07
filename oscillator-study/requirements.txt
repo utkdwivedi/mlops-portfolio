@@ -1,0 +1,8 @@
+torch==2.11.0
+numpy==2.2.6
+scipy==1.16.2
+mlflow-skinny==3.19.0
+mlflow-tracing==3.19.0
+onnx==1.24.0
+onnxruntime==1.32.0
+matplotlib==3.10.6
