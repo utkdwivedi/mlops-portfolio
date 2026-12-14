@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+dir=$(mktemp -d)
+trap 'rm -f "$dir/spring.onnx" "$dir/config.json"; rmdir "$dir"' EXIT
+export AWS_DEFAULT_REGION={{ aws_region | quote }}
+registry={{ ecr_registry | quote }}
+sha={{ model_sha | quote }}
+k() { /usr/local/bin/k3s kubectl "$@"; }
+k create ns oscillator --dry-run=client -o yaml | k apply -f -
+k label ns oscillator pod-security.kubernetes.io/enforce=restricted --overwrite
+aws s3api get-object --bucket {{ model_bucket | quote }} --key "models/$sha/spring.onnx" \
+  --version-id {{ model_version | quote }} "$dir/spring.onnx" >/dev/null
+echo "$sha  $dir/spring.onnx" | sha256sum -c -
+cm="spring-${sha:0:12}"
+k -n oscillator create configmap "$cm" --from-file=spring.onnx="$dir/spring.onnx" --dry-run=client -o yaml | k apply -f -
+k -n oscillator patch configmap "$cm" --type=merge -p '{"immutable":true}'
+aws ecr get-login-password | python3 -c 'import base64,sys,json;print(json.dumps({"auths":{sys.argv[1]:{"auth":base64.b64encode(b"AWS:"+sys.stdin.buffer.read().strip()).decode()}}}))' "$registry" > "$dir/config.json"
+k -n oscillator create secret generic oscillator-pull --type=kubernetes.io/dockerconfigjson \
+  --from-file=.dockerconfigjson="$dir/config.json" --dry-run=client -o yaml | k apply -f -

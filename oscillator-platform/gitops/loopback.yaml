@@ -1,0 +1,14 @@
+# Only for the dedicated k3d Docker network. No host port is published on the node.
+apiVersion: v1
+kind: Service
+metadata:
+  name: oscillator-lab
+  namespace: oscillator
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: oscillator
+  ports:
+    - port: 80
+      targetPort: http
+      nodePort: 31814

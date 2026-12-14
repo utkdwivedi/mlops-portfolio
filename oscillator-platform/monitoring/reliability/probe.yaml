@@ -1,0 +1,94 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: spring-probe
+  namespace: spring-canary
+spec:
+  selector: {app: spring-probe}
+  type: NodePort
+  ports:
+    - {port: 80, targetPort: 8000, nodePort: 31819}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: spring-errors
+  namespace: spring-canary
+spec:
+  args:
+    - name: hash
+  metrics:
+    - name: candidate-5xx-or-insufficient-traffic
+      count: 3
+      interval: 5s
+      failureLimit: 0
+      successCondition: len(result) == 1 && result[0] < 0.01
+      failureCondition: len(result) != 1 || result[0] >= 0.01
+      provider:
+        prometheus:
+          address: http://prometheus.spring-monitor.svc.cluster.local:9090
+          query: |
+            (
+              (sum(oscillator_requests_total{namespace="spring-canary", revision="{{args.hash}}", code=~"5.."}) or vector(0))
+              / clamp_min(sum(oscillator_requests_total{namespace="spring-canary", revision="{{args.hash}}"}),1)
+              and (sum(oscillator_requests_total{namespace="spring-canary", revision="{{args.hash}}"}) >= 8)
+            ) or vector(1)
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: spring-probe
+  namespace: spring-canary
+spec:
+  replicas: 5
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels: {app: spring-probe}
+  strategy:
+    canary:
+      maxSurge: 1
+      maxUnavailable: 0
+      steps:
+        - setWeight: 20
+        - pause: {duration: 18s}
+        - analysis:
+            templates:
+              - templateName: spring-errors
+            args:
+              - name: hash
+                valueFrom: {podTemplateHashValue: Latest}
+        - setWeight: 100
+  template:
+    metadata:
+      labels: {app: spring-probe}
+      annotations:
+        prometheus.io/scrape: "true"
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 15
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: localhost:15050/spring-probe:base
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {containerPort: 8000}
+          env:
+            - name: LOKI_URL
+              value: http://loki.spring-monitor.svc.cluster.local:3100/loki/api/v1/push
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 30m, memory: 75Mi}
+            limits: {cpu: 500m, memory: 224Mi}
+          lifecycle:
+            preStop:
+              exec: {command: ["sleep","6"]}
+          readinessProbe:
+            httpGet: {path: /ready, port: 8000}
+            periodSeconds: 2
+            failureThreshold: 3

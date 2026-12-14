@@ -1,0 +1,28 @@
+{
+  "prom": {
+    "upstream": "prom/prometheus@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996",
+    "local": "localhost:15050/spring-prom@sha256:8672a850efe2f9874702406c8318704edb363587f8c2ca88586b4c8fdb5cea24"
+  },
+  "loki": {
+    "upstream": "grafana/loki@sha256:31628519045e7f28692a7ae73b4a3fd293dccb425585ed5d16ceea3b5c9592e6",
+    "local": "localhost:15050/spring-loki@sha256:c0a55ae7e49c65132ab4470ceb0ca92a6d958488e136a14028ac6f79e1f9f308"
+  },
+  "am": {
+    "upstream": "prom/alertmanager@sha256:27c475db5fb156cab31d5c18a4251ac7ed567746a2483ff264516437a39b15ba",
+    "local": "localhost:15050/spring-am@sha256:220da6995a919b9ee6e0d3da7ca5f09802f3088007af56be22160314d2485b54"
+  },
+  "grafana": {
+    "upstream": "grafana/grafana@sha256:35c41e0fd0295f5d0ee5db7e780cf33506abfaf47686196f825364889dee878b",
+    "local": "localhost:15050/spring-grafana@sha256:aa42cb1d973fc3d10609cd579455470f7255c535c9d3c3059c390c583709c14a"
+  },
+  "argo": {
+    "upstream": "quay.io/argoproj/argo-rollouts@sha256:2b7be18bd6a3ce627ce0ed63d49e9166720c0b3409404266bbadabd15474d28a",
+    "local": "localhost:15050/spring-argo@sha256:7e35af392d77eeb16488570d87a8af9e19879ae6328736172499815cc2a56c8c"
+  },
+  "k6": {
+    "upstream": "grafana/k6@sha256:3ddc8b1a33a2c3d8edc6e99b6a762ae36cba08788463458f5e6a7703e14eb77d"
+  },
+  "tickets": {
+    "local": "localhost:15050/oscillator:1.2.0"
+  }
+}

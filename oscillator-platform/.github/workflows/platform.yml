@@ -1,0 +1,93 @@
+name: Oscillator platform
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['gitops/aws/**', 'evidence/**', '**.md']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish_aws:
+        description: Explicitly publish to the configured AWS lab
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - uses: azure/setup-helm@v4
+        with:
+          version: v4.3.3
+      - uses: aquasecurity/setup-trivy@v0.2.4
+        with:
+          version: v0.77.0
+      - run: python3 -m pip install PyYAML==6.0.3
+      - name: Test, build and scan
+        run: bash scripts/ci.sh
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - name: Check infrastructure offline
+        working-directory: infra/terraform
+        run: |
+          terraform init -backend=false
+          terraform fmt -check -recursive
+          terraform validate
+          terraform test
+      - name: Save the tested image
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_aws && github.ref == 'refs/heads/main'
+        run: |
+          docker save oscillator:1.2.0 -o image.tar
+          sha256sum image.tar > image.sha256
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_aws && github.ref == 'refs/heads/main'
+        with:
+          name: verified-image
+          path: |
+            image.tar
+            image.sha256
+          retention-days: 1
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_aws && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-image
+      - run: sha256sum -c image.sha256 && docker load -i image.tar
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.OSC_ROLE }}
+          aws-region: ${{ vars.OSC_REGION }}
+      - name: Publish immutable image and commit digest to GitOps
+        env:
+          REPO: ${{ vars.OSC_ECR_REPOSITORY }}
+        run: |
+          set -euo pipefail
+          registry="${REPO%%/*}"
+          [[ "$registry" =~ ^[0-9]{12}\.dkr\.ecr\.[a-z0-9-]+\.amazonaws\.com$ ]]
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$registry"
+          docker tag oscillator:1.2.0 "$REPO:$GITHUB_SHA"
+          docker push "$REPO:$GITHUB_SHA"
+          digest=$(aws ecr describe-images --repository-name "${REPO#*/}" --image-ids imageTag="$GITHUB_SHA" --query 'imageDetails[0].imageDigest' --output text)
+          python3 scripts/promote.py "$REPO" "$GITHUB_SHA" "$digest"
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add gitops/aws/release.yaml
+          git commit -m "Promote $GITHUB_SHA at $digest"
+          git push origin HEAD:main

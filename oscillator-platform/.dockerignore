@@ -1,0 +1,12 @@
+**
+!app/
+!app/*.py
+!requirements.txt
+!model/
+!model/*.json
+!model/*.onnx
+!tests/
+!tests/*.py
+!sql/
+!sql/*.sql
+!app/index.html

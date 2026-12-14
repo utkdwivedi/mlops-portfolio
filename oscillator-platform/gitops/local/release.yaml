@@ -1,0 +1,28 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: oscillator
+  namespace: flux-system
+spec:
+  interval: 1m
+  releaseName: oscillator
+  targetNamespace: oscillator
+  timeout: 150s
+  chart:
+    spec:
+      chart: ./charts/oscillator
+      reconcileStrategy: Revision
+      sourceRef:
+        kind: GitRepository
+        name: oscillator
+      interval: 1m
+  install:
+    remediation: {retries: 2}
+  upgrade:
+    remediation: {retries: 2, strategy: rollback}
+  values:
+    lokiUrl: http://loki.spring-monitor.svc.cluster.local:3100/loki/api/v1/push
+    modelConfigMap: spring-f336c229d886
+    image:
+      repository: localhost:15050/oscillator
+      tag: "1.2.0"

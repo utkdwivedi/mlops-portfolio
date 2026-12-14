@@ -1,0 +1,8 @@
+# The opt-in publish job replaces this placeholder with a digest-pinned HelmRelease.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: oscillator-pending-release
+  namespace: flux-system
+data:
+  state: awaiting-approved-cloud-release

@@ -1,0 +1,35 @@
+groups:
+- name: oscillator
+  rules:
+  - record: spring:fresh_psi
+    expr: max(oscillator_damping_psi{namespace="oscillator"} and (time() - oscillator_window_completed_seconds{namespace="oscillator"} < 300))
+  - alert: DampingDistributionShift
+    expr: spring:fresh_psi > 0.25
+    for: 9s
+    labels: {severity: warning, component: oscillator, action: review}
+    annotations:
+      summary: "Review oscillator damping drift before considering retraining"
+      value: "{{ $value }}"
+  - alert: OscillatorReplicaMissing
+    expr: (sum(up{job="oscillator",namespace="oscillator"}) or vector(0)) < 2
+    for: 90s
+    labels: {severity: critical, component: oscillator}
+    annotations:
+      summary: "Fewer than two oscillator metrics targets are up"
+  - alert: PredictionFailures
+    expr: sum(rate(oscillator_requests_total{namespace="oscillator",code=~"5.."}[1m])) / clamp_min(sum(rate(oscillator_requests_total{namespace="oscillator"}[1m])), 0.001) > 0.01
+    for: 30s
+    labels: {severity: critical, component: oscillator}
+    annotations:
+      summary: "Prediction server errors exceed one percent"
+  - alert: SlowPredictions
+    expr: histogram_quantile(0.95,sum by (le)(rate(oscillator_request_duration_seconds_bucket{namespace="oscillator"}[1m]))) > 0.12
+    for: 30s
+    labels: {severity: warning, component: oscillator}
+    annotations:
+      summary: "Estimated server p95 exceeds 120 ms"
+  - alert: LogsDropped
+    expr: sum(increase(oscillator_dropped_logs_total{namespace="oscillator"}[1m])) > 0
+    labels: {severity: warning, component: oscillator}
+    annotations:
+      summary: "Prediction log delivery failed"
