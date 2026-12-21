@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Credit default · Local study</title>
+<style>
+:root{--ink:#132c34;--muted:#536870;--line:#d4dfde;--teal:#087769;--dark:#0c4446;--amber:#a34913;--bg:#f4f6f4;--pale:#ddf3ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.48 "Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}main,.head{width:min(1152px,92%);margin:auto}header{background:#103339;color:white}.head,.row,nav{display:flex;align-items:center;gap:16px}.head,.row{justify-content:space-between}.head{height:60px}.brand{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:650}.brand svg{width:28px}.tag,.kicker{font:600 11px/1.5 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase}.tag{color:#a6e0d0}.kicker{color:var(--teal)}.top{padding:32px 0 16px}h1{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-1.65px;margin:7px 0 10px;font-weight:650}h2{font-size:21px;letter-spacing:-.45px;margin:0 0 6px;line-height:1.25}h3{font-size:15px;margin:0 0 7px}p{margin:0 0 10px}p:last-child{margin-bottom:0}.muted,small,footer{color:var(--muted)}small,footer{font-size:13px}nav{gap:26px;border-bottom:1px solid #c7d4d2;margin-bottom:20px}button{background:none;cursor:pointer;border:0;font:inherit;color:var(--muted);font-weight:600;padding:11px 1px 13px}nav button{border-bottom:3px solid transparent}button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}button:focus-visible,input:focus-visible{outline:3px solid #b96018;outline-offset:3px}
+.box{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.grid,.stats,.pair{display:grid;gap:17px}.grid{grid-template-columns:1.2fr 1fr}.stats{grid-template-columns:repeat(4,1fr);gap:0;padding:20px 0;margin-bottom:17px}.stat{padding:0 24px}.stat+.stat{border-left:1px solid var(--line)}.value{font-size:32px;letter-spacing:-1px;font-weight:650;line-height:1.35;margin:2px 0}.stat b{font-size:13px;font-weight:600;color:var(--muted)}.teal{color:var(--teal)}.amber{color:var(--amber)}.callout{background:#fff3e6;border:1px solid #f1d8be;color:#783808;border-radius:10px;margin:16px 0 0;padding:14px 18px}.pair{grid-template-columns:1fr 1fr}.pill{display:inline-block;font-size:12px;padding:4px 9px;border-radius:20px;font-weight:650;background:var(--pale);color:#07564d}.barchart{margin-top:21px}.track{height:17px;background:#edf2f1;border-radius:4px;overflow:hidden;display:flex;margin-top:6px}.fill{height:100%;background:var(--teal);transition:width .15s}.bar{margin-top:15px}.bar .row{font-size:14px}.bar .row span{font-weight:650}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:14px}.key:before{content:"";display:inline-block;margin-right:6px;width:10px;height:10px;background:var(--teal);border-radius:2px}.key.alt:before,.fill.alt{background:#d37a39}.key.old:before,.fill.old{background:#81999f}.rule{border-top:1px solid var(--line);margin:18px 0}.note{color:var(--muted);font-size:14px;margin-top:8px}.mat{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:11px}.cell{padding:12px;border-radius:6px;font-size:13px;line-height:1.4;color:var(--muted);background:#edf2f1}.cell strong{font-size:22px;display:block;color:var(--ink);font-weight:650}.good{background:var(--pale)}.good strong{color:#086053}.bad{background:#fff0e1}.bad strong{color:#9c4817}.below{margin-top:17px}footer{padding:20px 0 32px}.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{border-bottom:1px solid var(--line);text-align:right;padding:13px}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}tr.pick{background:var(--pale)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.actions button{border-radius:8px;border:1px solid var(--line);padding:7px 12px;font-size:13px}input{width:100%;accent-color:var(--teal);cursor:pointer}#plot{display:block;width:100%;margin-top:14px}output{font-size:34px;font-weight:650;color:var(--teal)}.hint{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}details{margin-top:16px}summary{cursor:pointer;font-weight:600}a{color:var(--teal)}[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;row-gap:16px}.stat:nth-child(3){border:0}.box{padding:18px}.stats{padding:16px 0}.stat{padding:0 16px}.value{font-size:27px}.top{padding-top:21px}nav{gap:17px;font-size:14px}.tag{font-size:10px}.head{height:51px}}
+@media(max-width:520px){.pair{grid-template-columns:1fr}.stat{padding:0 12px}.value{font-size:24px}.stat b,.stat small{font-size:12px}.tag{letter-spacing:1px}nav{gap:13px;font-size:13px;justify-content:space-between}body{font-size:14px}h2{font-size:19px}.brand{font-size:14px}.head{gap:6px}.box{border-radius:10px}.tag .extra{display:none}.cell strong{font-size:20px}}
+@media print{header,nav,footer,.actions,input{display:none}section[hidden]{display:block!important}.box{break-inside:avoid}.grid{display:block}.grid>.box{margin-top:10px}body{background:white}*{print-color-adjust:exact}}
+</style></head>
+<body><header><div class="head"><div class="brand"><svg viewBox="0 0 34 32" fill="none" aria-hidden="true"><rect width="34" height="32" rx="8" fill="#a6e0d0"/><path d="M7 23V17M14 23V12M21 23V8M28 23V14" stroke="#103339" stroke-width="3.5"/></svg>Credit Lab</div><span class="tag">Offline study <span class="extra"> · UCI 350 </span> / v1.0</span></div></header>
+<main><div class="top"><div class="kicker">Taiwan &nbsp; / &nbsp; April–September 2005</div><h1>Predicting next-month default</h1><p class="muted">How many additional defaults does a lower score cutoff detect, and how many false alarms does it create?</p></div>
+<nav aria-label="Study views"><button aria-pressed="true" data-view="held">Test results</button><button aria-pressed="false" data-view="lab">Threshold lab</button><button aria-pressed="false" data-view="audit">Model comparison</button></nav>
+<section id="held">
+<div id="stats" class="box stats"></div>
+<div class="grid">
+<div class="box"><h2>What changed at the lower cutoff?</h2><p class="muted" id="delta"></p><div id="chart"></div></div>
+<div class="box"><h2>Prediction outcomes</h2><p class="muted">Counts from the same held-out clients at both cutoffs.</p><div class="pair barchart" id="matrices"></div><div class="note" id="workload"></div></div></div>
+<div class="callout" id="tradeoff"></div>
+<details class="box"><summary>Uncertainty and study limits</summary><p class="note" id="ci"></p><p class="note">Each row describes one client from a single historical cohort. These estimates do not establish future performance, calibration or fairness. IDs, sex, age, education and marital status were excluded from the model.</p></details></section>
+<section id="lab" hidden>
+<div class="grid"><div class="box"><span class="pill">Development data only</span><h2 style="margin-top:13px">Explore the precision–recall trade-off</h2><p class="note">Move the cutoff to change which out-of-fold scores are flagged. The test results stay fixed.</p>
+<div class="legend"><span class="key">Recall</span><span class="key alt">Precision</span></div>
+<svg id="plot" viewBox="0 0 560 275" role="img" aria-label="Recall and precision for development set cutoffs"></svg>
+<label for="slider" class="row"><strong>Score cutoff</strong><output id="cut"></output></label>
+<input type="range" id="slider" min="0" step="1" aria-label="Development cutoff">
+<div class="actions"><button id="reset">Frozen cutoff</button><button id="half">Use 0.50</button></div></div>
+<div class="box"><h2 id="labTitle"></h2><div id="preview" aria-live="polite"></div><p class="note">The training rule maximizes recall at a minimum 40% precision, breaking ties by higher precision and then higher cutoff. No test labels enter this rule.</p></div></div></section>
+<section id="audit" hidden><div class="box"><div class="kicker">Five shared validation folds</div><h2 style="margin-top:8px">Model comparison</h2><p class="muted">Mean average precision (AP) determined the winner before the test set was scored. All four candidates used the same development clients.</p><div class="wide" id="models"></div><p class="note">Oversampling randomly duplicated defaults inside the training folds to a positive-to-negative ratio of 0.60. Validation and test rows retained their original frequencies.</p></div>
+<div class="pair below"><div class="box"><h2>How leakage was checked</h2><div id="groups"></div></div><div class="box"><h2>Local experiment records</h2><p class="muted">Four training runs and one frozen evaluation were recorded in MLflow. The ZIP includes their parameters, metrics and artifact hashes.</p><div class="hint" id="runs"></div></div></div></section>
+<footer>Research demonstration only · I-Cheng Yeh, Default of Credit Card Clients, UCI, CC BY 4.0 · DOI 10.24432/C55S3H</footer></main>
+<script>
+const data=__STUDY__, {study:s,test:t,ci,curve,floor}=data, b=t.baseline, a=t.selected;
+const $=id=>document.getElementById(id), pct=v=>(v*100).toFixed(1)+'%', num=n=>n.toLocaleString('en-US'), html=(id,h)=>$(id).innerHTML=h;
+const stat=(name,v,note,c='')=>'<div class="stat"><b>'+name+'</b><div class="value '+c+'">'+v+'</div><small>'+note+'</small></div>';
+html('stats',stat('Held-out clients',num(t.n),num(t.positives)+' defaults')+stat('ROC-AUC',t.roc_auc.toFixed(3),'Same scores at both cutoffs')+stat('Recall',pct(a.recall),'Up from '+pct(b.recall),'teal')+stat('Precision',pct(a.precision),'Down from '+pct(b.precision),'amber'));
+html('delta','The model detected <strong class="teal">'+num(t.extra_true_positives)+' more defaults</strong> and produced <strong class="amber">'+num(t.extra_false_positives)+' more false alarms</strong>.');
+const bar=(label,rate,caption,color)=>'<div class="bar"><div class="row"><small>'+label+'</small><span>'+caption+'</span></div><div class="track"><div class="fill '+color+'" style="width:'+rate*100+'%"></div></div></div>';
+function compare(title,key,color){return '<div class="barchart"><h3>'+title+'</h3>'+bar('Cutoff 0.50',b[key],pct(b[key]),'old')+bar('Cutoff '+a.threshold.toFixed(5),a[key],pct(a[key]),color)+'</div>'}
+html('chart',compare('Defaults detected · recall','recall','')+'<div class="rule"></div>'+compare('Flags that were correct · precision','precision','alt'));
+function matrix(v,name){
+ const cell=(title,n,c)=>'<div class="cell '+c+'">'+title+'<strong>'+num(n)+'</strong></div>';
+ return '<div><h3>'+name+'</h3><div class="mat">'+cell('True negatives',v.tn,'')+cell('False alarms',v.fp,'bad')+cell('Missed defaults',v.fn,'')+cell('Detected',v.tp,'good')+'</div><p class="note">'+num(v.alerts)+' flagged</p></div>'
+}
+html('matrices',matrix(b,'Default · 0.50')+matrix(a,'Frozen · '+a.threshold.toFixed(5)));
+html('workload','The share flagged rose from '+pct(b.alerts/t.n)+' to '+pct(a.alerts/t.n)+'. Each additional detected default came with '+(t.extra_false_positives/t.extra_true_positives).toFixed(2)+' extra false alarms.');
+html('tradeoff','<strong>Precision target '+(t.floor_met_on_test?'met':'missed')+' on the test set.</strong> The frozen cutoff reached '+(s.selected.precision*100).toFixed(3)+'% precision in validation and '+(a.precision*100).toFixed(2)+'% on the holdout. The 40% floor was chosen for this study.');
+const interval=key=>ci.intervals[key].map(v=>v.toFixed(3)).join('–');
+html('ci','95% intervals from 1,000 bootstrap samples of held-out financial profiles, keeping the model and both cutoffs fixed. ROC-AUC '+interval('roc_auc')+', recall '+interval('recall')+', precision '+interval('precision')+'. These intervals omit training variation.');
+const slider=$('slider');slider.max=curve.length-1;
+function plot(index){
+ let v=curve[index], x=p=>46+p*495,y=p=>237-210*p;
+ let svg='';
+ for(let k=0;k<=4;k++){let f=k/4;
+ svg+='<path d="M46 '+y(f)+'H541" stroke="#dae3e2"/><text x="38" y="'+(y(f)+5)+'" text-anchor="end" font-size="13" fill="#536870">'+k*25+'%</text><text x="'+x(f)+'" y="259" text-anchor="middle" font-size="13" fill="#536870">'+f.toFixed(2)+'</text>'}
+ for(let [key,c] of [['recall','#087769'],['precision','#c36a26']]){
+  const defined=curve.filter(d=>key!='precision'||d.alerts);
+  svg+='<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+defined.map(d=>x(d.threshold)+','+y(d[key])).join(' ')+'"/>'}
+ svg+='<path d="M'+x(v.threshold)+' 22V237" stroke="#163c43" stroke-width="1.6" stroke-dasharray="5 4"/>';
+ for(let key of ['precision','recall'])if(v.alerts||key==='recall')svg+='<circle cx="'+x(v.threshold)+'" cy="'+y(v[key])+'" r="5" stroke="white" stroke-width="2" fill="'+(key==='recall'?'#087769':'#c36a26')+'"/>';
+ html('plot',svg);$('cut').value=v.threshold.toFixed(5);slider.setAttribute('aria-valuetext',v.threshold.toFixed(5));
+ html('preview',bar('Recall',v.recall,pct(v.recall),'')+bar('Precision',v.precision,v.alerts?pct(v.precision):'No flags','alt')+'<div class="rule"></div>'+matrix(v,'Development outcomes')+'<div class="callout">'+(v.precision>=floor?'Meets the validation precision floor.':v.alerts?'Below the validation precision floor.':'Precision is undefined with no flags.')+'</div>');
+}
+function use(value){slider.value=curve.findIndex(d=>d.threshold===value);plot(+slider.value)}
+slider.oninput=()=>plot(+slider.value);$('reset').onclick=()=>use(s.threshold);$('half').onclick=()=>use(.5);use(s.threshold);
+html('labTitle',num(s.development)+' development clients');
+let names={xgboost:'XGBoost',xgboost_ros:'XGBoost + oversampling',logistic:'Logistic regression',logistic_ros:'Logistic regression + oversampling'};
+html('models','<table><thead><tr><th>Candidate</th><th>Mean AP</th><th>Mean ROC-AUC</th><th>Recall at 0.50 · pooled</th></tr></thead><tbody>'+s.models.map(m=>'<tr class="'+(m.candidate===s.winner?'pick':'')+'"><td>'+names[m.candidate]+(m.candidate===s.winner?' · selected':'')+'</td><td>'+m.mean_average_precision.toFixed(4)+'</td><td>'+m.mean_roc_auc.toFixed(4)+'</td><td>'+pct(m.oof_recall_at_half)+'</td></tr>').join('')+'</tbody></table>');
+html('groups','<p>'+num(s.rows)+' clients formed '+num(s.profiles)+' distinct financial profiles. Identical profiles stayed in one partition.</p><p>Each of the 20 fold fits used training rows alone for scaling, encoding and optional oversampling. The audit found zero forbidden IDs.</p><p class="note">The score cutoff used pooled out-of-fold predictions on '+num(s.development)+' clients. The final model was fitted on that development set.</p>');
+html('runs',data.runs.join('<br>'));
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ document.querySelectorAll('main>section').forEach(p=>p.hidden=p.id!==btn.dataset.view);
+});
+</script></body></html>
