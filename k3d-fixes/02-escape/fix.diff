@@ -1,0 +1,17 @@
+diff --git a/cmd/util/filter.go b/cmd/util/filter.go
+index b08745d..2d725c2 100644
+--- a/cmd/util/filter.go
++++ b/cmd/util/filter.go
+@@ -67,9 +67,9 @@ func SplitFiltersFromFlag(flag string) (string, []string, error) {
+ 		return "", nil, fmt.Errorf("invalid flag '%s': only one unescaped '@' allowed for node filter(s) (Escape literal '@' with '\\')", flag)
+ 	}
+ 
+-	// trailing or leading '@'
+-	if len(newsplit) < 2 {
+-		return "", nil, fmt.Errorf("invalid flag '%s' includes unescaped '@' but is missing a node filter (Escape literal '@' with '\\')", flag)
++	// All @ signs were escaped, so there is no node filter.
++	if len(newsplit) == 1 {
++		return newsplit[0], nil, nil
+ 	}
+ 
+ 	return newsplit[0], strings.Split(newsplit[1], ";"), nil

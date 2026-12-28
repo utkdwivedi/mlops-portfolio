@@ -1,0 +1,6 @@
+*.patch -text
+*.diff -text
+*.tar.gz binary
+*.sh text eol=lf
+*.html text eol=lf
+*.log text eol=lf

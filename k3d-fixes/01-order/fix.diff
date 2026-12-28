@@ -1,0 +1,18 @@
+diff --git a/pkg/util/filter.go b/pkg/util/filter.go
+index cc1ecd7..1aa0f34 100644
+--- a/pkg/util/filter.go
++++ b/pkg/util/filter.go
+@@ -164,8 +164,11 @@ func FilterNodes(nodes []*k3d.Node, filters []string) ([]*k3d.Node, error) {
+ 				if serverlb == nil {
+ 					return nil, fmt.Errorf("Node filter '%s' targets a node that does not exist (disabled?)", filter)
+ 				}
+-				filteredNodes = append(filteredNodes, serverlb)
+-				return filteredNodes, nil // early exit if filtered group is the loadbalancer
++				if _, exists := set[serverlb]; !exists {
++					filteredNodes = append(filteredNodes, serverlb)
++					set[serverlb] = struct{}{}
++				}
++				continue
+ 			}
+ 		}
+ 
