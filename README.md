@@ -2,7 +2,6 @@
 
 A physics-informed oscillator model, a Kubernetes serving lab, a credit classification study and two k3d bug fixes. The projects used AI-assisted development and local testing.
 
-I worked on these projects throughout **December 2026** and brought them together in this repository on [December 30](https://github.com/utkdwivedi/mlops-portfolio/commit/694a155ac29057faf1a7d8ace2d4fa6ff61489d4).
 
 ## Projects
 
