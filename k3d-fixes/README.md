@@ -1,6 +1,11 @@
 # k3d filter regression fixes
 
-Two independent local patches target [k3d revision b4a21b1](https://github.com/k3d-io/k3d/tree/b4a21b12561a79cf7bb2549611ee2b2fea235786). Both include regression tests. Neither has been submitted upstream.
+Two small inputs reproduce the bugs.
+
+- Pass `loadbalancer` followed by `server:0`. The first match used to end the loop, so the server never made it into the result. An invalid second selector also went unchecked.
+- Pass `TAG=a\@b` without a node filter. The parser should return the value `TAG=a@b` and an empty filter list. The regression test also checks `TAG=a\@b@server:0;agent:*` to make sure the second `@` still starts the filter.
+
+The two local patches target [k3d revision b4a21b1](https://github.com/k3d-io/k3d/tree/b4a21b12561a79cf7bb2549611ee2b2fea235786). Both include regression tests. Neither has been submitted upstream.
 
 | Case | Change | Local results |
 | --- | --- | --- |

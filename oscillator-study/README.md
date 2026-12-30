@@ -4,9 +4,11 @@
 
 ![Measured oscillator results](results/Study.png)
 
-## Research question
+## Does the spring equation help?
 
-Does an equation-residual loss reduce error on unseen underdamped oscillators when model capacity, initialized weights, labeled minibatches and optimizer steps are matched? The study compares a physics-informed network with its supervised counterpart. Both models receive time, damping ratio and natural angular frequency. Both use phase features and satisfy the specified initial displacement and velocity. The comparison isolates the extra residual term, including its extra computation.
+A spring has a closed-form solution, so I can check a network’s predictions at any point along its path. Both networks start at the same displacement and velocity. Both take time, damping ratio and natural angular frequency as inputs.
+
+The difference is in the loss. The supervised model learns from the labeled examples. The physics-informed model also pays a penalty when the predicted motion violates the differential equation between samples. I matched the starting weights, architecture, minibatches and optimizer steps across each pair. Computing the extra derivatives takes time, so equal step counts still leave a difference in training cost.
 
 ## Inspect the study
 
@@ -44,6 +46,6 @@ Use the environment’s Python executable for all three commands. The first comm
 
 The reproducibility checks assume unchanged input bytes. Preserve config.json, spring.py and train.py line endings. Use requirements.txt for the direct dependencies and requirements-lock.txt for the clean verification environment. MLflow uses the local file store with explicit opt-in in train.py. No web service, login, GPU or cloud account is required.
 
-## Boundaries
+## What the test covers
 
-This is an AI-assisted computational study. It does not establish field accuracy, resilience to measurement noise or extrapolation beyond the specified parameter domain.
+The test trajectories come from the same parameter ranges as the training data. The results leave three questions open. How well would the model handle noisy measurements, a real spring or a damping ratio outside the training range?

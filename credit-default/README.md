@@ -1,8 +1,10 @@
-# Credit default prediction · Phase 5
+# Credit default prediction
 
-[Open the offline report](Credit-study.html) to compare the frozen test results, explore thresholds on development scores and inspect the four models. Open the HTML directly in a browser. It has no network dependencies. The report contains aggregated values only.
+I wanted to see how many defaults the model could catch while keeping at least four true defaults in every ten flags on validation data. The cutoff that met that target on validation fell just short on the held-out clients.
 
-This is an AI-assisted portfolio experiment on one historical cohort. It is unsuitable for lending decisions. The pipeline returns a research score. It has no verified probability calibration, prospective validation, fairness assessment or business cost model.
+[Download the report](Credit-study.html) and open it in a browser to move the cutoff on the development scores. The held-out results stay fixed. The report works offline and contains only aggregate values.
+
+This experiment covers one historical cohort. I did not test calibration, future cohorts, fairness or lending costs. The scores are unsuitable for lending decisions.
 
 ## What the experiment found
 
@@ -19,7 +21,7 @@ A single XGBoost model ranked 6,038 held-out clients with **ROC-AUC 0.7834** and
 | False negatives | 857 | 368 |
 | True positives | 478 | 967 |
 
-**The 40% validation precision floor was missed on the test set.** The selected cutoff just met the rule on pooled out-of-fold predictions (40.002% precision, 71.48% recall). The predetermined floor is an educational constraint. It means aiming for at least four true defaults per ten flags on validation. It implies no acceptable real-world trade-off. Refitting a threshold on the holdout would compromise that evaluation.
+The selected cutoff gave **40.002% precision** and 71.48% recall on pooled out-of-fold predictions. On the test set, precision slipped to **39.53%**. Adjusting the cutoff again would use test labels to tune the model.
 
 The [uncertainty estimates](results/uncertainty.json) use 1,000 percentile bootstrap draws of entire held-out financial profiles. Approximate 95% intervals were 0.769–0.797 for ROC-AUC, 69.7–74.9% for recall and 37.6–41.5% for precision at the selected cutoff. These estimates hold the trained model and cutoffs fixed. They omit variation in training, model selection and future cohorts.
 
@@ -40,7 +42,7 @@ The [uncertainty estimates](results/uncertainty.json) use 1,000 percentile boots
 5. The winning pipeline was fitted once on all development rows. Reloading produced exactly the same probabilities for every development row. The [freeze record](model/freeze.json) captures the preprocessing schema, code, model and split hashes. The original [test report](results/heldout.json) uses one pass over the holdout. Both confusion matrices are ordered as actual classes 0 and 1 by predicted classes 0 and 1. The tests recompute them from the same saved numbers.
 6. Local MLflow recorded four candidate runs and a frozen evaluation. [The portable run export](results/mlflow_runs.json) contains five completed run IDs, parameters, metrics and artifact hashes. The original filesystem backend lives in .tracking in the working copy and is excluded from this repository because it contains machine-specific paths. The pinned MLflow version warns that this backend is being deprecated. It worked for this study.
 
-## Run on this computer
+## Run locally
 
 Use PowerShell in this folder after setting up .venv as described below. No external service or credentials are needed.
 
@@ -78,4 +80,3 @@ python src/report.py
 python -m pytest
 python src/score.py
 ```
-

@@ -1,14 +1,16 @@
-# Spring Lab · local MLOps platform
+# Spring Lab
 
-The Phase 2 damped-oscillator model runs as a FastAPI service with two replicas on a local K3s cluster. Everything in the working deployment stays on this computer. The lab uses a local Git repository, an OCI registry and a private Moto instance for S3 API tests.
+Spring Lab serves the [damped spring model](../oscillator-study/) through FastAPI. Move the damping slider to see how quickly the spring settles. Two replicas share one local K3s node, so both go down if the host stops.
+
+For a first run, follow the [workstation setup](#fresh-workstation). The links below work once the services are running. The [load test and rollback results](evidence/phase4/RESULTS.md) are available without starting the cluster.
 
 **[Open Spring Lab](http://127.0.0.1:18514/)** · [API reference](http://127.0.0.1:18514/docs) · [Readiness](http://127.0.0.1:18514/ready) · [Prometheus metrics](http://127.0.0.1:18514/metrics)
 
 **[Grafana](http://127.0.0.1:18515/d/spring-ops/spring-lab)** · [Local issues](http://127.0.0.1:18517/) · [Prometheus](http://127.0.0.1:18516/) · [Alertmanager](http://127.0.0.1:18518/)
 
-See the [Phase 4 results](evidence/phase4/RESULTS.md) and [monitoring runbook](monitoring/README.md). The dashboard shows live data. After the tests finish, idle charts are expected.
+The dashboard shows live traffic. If the charts are idle, [run a load test](monitoring/README.md).
 
-## On this Windows computer
+## Start an existing Windows and WSL installation
 
 From this folder in PowerShell, run `./Start-Lab.ps1` to start the provisioned lab. Wait for the readiness message, then open Spring Lab. To stop the lab and release its compute resources, run `./Stop-Lab.ps1`. The stop command keeps the data and cluster for reuse. Use `wsl.exe -d Ubuntu -- bash scripts/labctl.sh status` to inspect the cluster. If startup fails, check start.log and start-errors.log, then confirm Ubuntu, systemd and Docker are running. Cold starts can take several minutes.
 
@@ -16,7 +18,7 @@ The start command keeps a local WSL session alive. Windows sleep, a reboot, shut
 
 ## Try a prediction
 
-Use the sliders to request 241 predictions per curve. Moving the time cursor inspects those points without triggering another API call. The displayed batch time measures a browser round trip, including network and serialization. It differs from Phase 2 CPU inference timings.
+Use the sliders to request 241 predictions per curve. Moving the time cursor inspects those points without triggering another API call. The displayed batch time measures a browser round trip, including network and serialization. The [CPU benchmark](../oscillator-study/results/benchmark.json) times inference on arrays already in memory.
 
 ```powershell
 $body = @{time_s=1.25; damping_ratio=0.2; omega_rad_s=1.4} | ConvertTo-Json
@@ -56,7 +58,7 @@ python3 scripts/rehearse.py
 bash scripts/labctl.sh status
 ```
 
-Run `bash scripts/ci.sh` for a new build. Set TRIVY_CACHE_DIR to the trivy-cache directory under D to reuse the local database. The build can download dependencies. The included workflow is an optional GitHub Actions definition and was linted locally. The workflow is included as source under the project subdirectory. The recorded tests ran locally. No remote workflow or AWS deployment ran. Do not treat the offline checks as a successful cloud deployment.
+Run `bash scripts/ci.sh` for a new build. Set TRIVY_CACHE_DIR to the trivy-cache directory under D to reuse the local database. The build can download dependencies. The [GitHub Actions workflow](.github/workflows/platform.yml) was linted locally. All recorded builds and tests ran on the lab host.
 
 ## Fresh workstation
 
@@ -68,6 +70,6 @@ For a simpler container-only smoke test after installing Docker and Python, run 
 
 ## Scope and evidence
 
-This AI-assisted project serves a synthetic oscillator. Evidence in this folder is from the machine used to build it. GitOps commit IDs identify commits in the private lab repository. A clean source build can have a different OCI index digest because Docker embeds build provenance. The original top-level evidence covers Phase 3. See evidence/phase4 for the current release and tests.
+The [original checks](evidence/README.md) cover the initial deployment. The [later tests](evidence/phase4/RESULTS.md) cover load, drift alerts, rollback and restarts on the same machine. The lab uses a local Git repository, an OCI registry and Moto for S3 API tests. GitOps commit IDs refer to that local repository. Docker embeds build provenance, so rebuilding the same source can change the OCI index digest.
 
-The optional Terraform, Ansible and GitHub configuration is described in [infra/README.md](infra/README.md). The local lab does not require cloud credentials. All Phase 4 alert delivery and load testing run locally.
+The [optional infrastructure setup](infra/README.md) covers Terraform, Ansible and GitHub configuration. The local lab needs no cloud credentials.
