@@ -1,0 +1,30 @@
+{
+  "winner": "xgboost",
+  "cutoff": 0.17452090978622437,
+  "test_id_hash": "83500fb5489ed22866f49f0c939ec0ce0712ecbf70bcfee0be25605f031a210f",
+  "sha256": {
+    "protocol.json": "04f3e140ee3bb95ffb2d3ce7da64616361e90e14203664c487712fef599d38d9",
+    "requirements.lock": "2cc4b30f452bcba7f8d2e175aedd158018a33605d52350c27d910d852cd49472",
+    "src/core.py": "15ccc4b010c63b46e5c21482dff98747538077346c6f6f6cd8d535095f760b3a",
+    "src/train.py": "e3cb9bb0ae35821a0f7f8e45db4500213cc9a7e7f932649e420c73777a4353cc",
+    "src/evaluate.py": "0e7829ec34548fd66ce58680ab33a596a3594e69c7954f6f717e1fc975681623",
+    "results/partitions.csv": "918175349946cd61e9e2feb7e5a88d5288c6daf789d444e832ccd5347771527e",
+    "results/selection.json": "946a97848e51969941549ddc860c65a7711d6bbef2e38a0e5859c7c531269c97",
+    "results/development_scores.csv": "49a786f0986ca5af8793f4ee55c8043abffcd23431af08821890f8ea3dcac96b",
+    "model/schema.json": "3599da4eafa74df23b62b45d5034f592afbde45db58c728a011286a3b0d45f89",
+    "model/credit.joblib": "cc0ba5b2c9c82f67a5870476a103a5fa2809a9355e12b06893043be736c30eaa"
+  },
+  "audit": {
+    "fit_rows": 23962,
+    "fit_id_hash": "75cc6f65ef0397378669ea24b2e13c39d7f73a61769302e99893e67faa4b4f44",
+    "sampled_rows": 23962,
+    "positives_before": 5301,
+    "positives_after": 5301,
+    "scaler_rows": 23962,
+    "sampled_id_hash": "75cc6f65ef0397378669ea24b2e13c39d7f73a61769302e99893e67faa4b4f44",
+    "forbidden_ids": 0,
+    "profile_overlap": 0
+  },
+  "reload_rows": 23962,
+  "max_reload_diff": 0.0
+}

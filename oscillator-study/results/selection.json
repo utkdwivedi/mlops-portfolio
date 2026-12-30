@@ -1,0 +1,49 @@
+{
+  "MLP": {
+    "group": {
+      "family": "MLP",
+      "feature": "interaction",
+      "val_mean": 0.00011007282470624584,
+      "val_sd": 2.4015647866939675e-05,
+      "weight": 0.0,
+      "width": 48
+    },
+    "keys": [
+      "run095",
+      "run105",
+      "run100",
+      "run110",
+      "run115",
+      "run090"
+    ],
+    "representative": "run100"
+  },
+  "PINN": {
+    "group": {
+      "family": "PINN",
+      "feature": "interaction",
+      "val_mean": 0.00010113963799085468,
+      "val_sd": 1.9750863301373136e-05,
+      "weight": 0.1,
+      "width": 48
+    },
+    "keys": [
+      "run097",
+      "run107",
+      "run102",
+      "run117",
+      "run112",
+      "run092"
+    ],
+    "representative": "run102"
+  },
+  "matched_control": [
+    "run090",
+    "run095",
+    "run100",
+    "run105",
+    "run110",
+    "run115"
+  ],
+  "runs_sha256": "47bd4de083ced7166e571b58dbcddd7ad6c7503dc49434e50a386defbf0782ce"
+}

@@ -1,0 +1,31 @@
+?   	github.com/k3d-io/k3d/v5	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/cluster	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/config	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/debug	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/image	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/kubeconfig	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/node	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/registry	[no test files]
+ok  	github.com/k3d-io/k3d/v5/cmd/util	0.019s
+?   	github.com/k3d-io/k3d/v5/cmd/util/config	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/actions	[no test files]
+ok  	github.com/k3d-io/k3d/v5/pkg/client	0.011s
+ok  	github.com/k3d-io/k3d/v5/pkg/config	0.026s
+?   	github.com/k3d-io/k3d/v5/pkg/config/types	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha2	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha3	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha4	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha5	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/logger	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes	[no test files]
+ok  	github.com/k3d-io/k3d/v5/pkg/runtimes/docker	0.129s
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes/errors	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes/types	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes/util	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types/fixes	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types/k3s	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types/k8s	[no test files]
+ok  	github.com/k3d-io/k3d/v5/pkg/util	0.004s
+ok  	github.com/k3d-io/k3d/v5/version	0.839s

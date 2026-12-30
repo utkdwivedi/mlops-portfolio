@@ -1,0 +1,21 @@
+{
+  "MLP": {
+    "curve_identical": true,
+    "max_weight_difference": 0.0,
+    "run": "run100",
+    "validation": 9.650577703723684e-05
+  },
+  "PINN": {
+    "curve_identical": true,
+    "max_weight_difference": 0.0,
+    "run": "run102",
+    "validation": 9.16493299882859e-05
+  },
+  "completed_runs": 120,
+  "onnx_max_abs_diff": [
+    8.344650268554688e-07,
+    8.642673492431641e-07
+  ],
+  "onnx_rows": 1600000,
+  "pinned_inputs": true
+}

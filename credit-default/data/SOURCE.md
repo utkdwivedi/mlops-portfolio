@@ -1,0 +1,7 @@
+# Data provenance
+
+I-Cheng Yeh (2009). [Default of Credit Card Clients](https://doi.org/10.24432/C55S3H). UCI Machine Learning Repository, dataset 350. Distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source page and dictionary](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients) · [Original download](https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip).
+
+Use the unmodified original ZIP at data/uci350.zip. The raw download is excluded from this repository. The archive and workbook hashes in protocol.json identify this snapshot. Training reads the workbook locally, uses the second header row and treats the final binary column as next-month default. Each client has one row with April through September 2005 payment history in Taiwan. The prediction point is after September information is available and before the next month's outcome. All rows describe the same period. A random grouped holdout measures within-cohort performance only.
+
+The study retains 19 financial fields. It excludes the ID and four demographic fields. Credit limits, bills and amounts paid are in New Taiwan dollars. Status fields retain the observed codes as categories, including undocumented values. The sequence PAY_0, PAY_2, …, PAY_6 runs backward from September to April. The numbered bill and payment fields run from 1 to 6 in the same order. Derived features, partitions, scores and analysis are local adaptations. The authors and repository do not endorse this project.

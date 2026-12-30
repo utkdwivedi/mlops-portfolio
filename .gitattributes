@@ -1,0 +1,10 @@
+* -text
+*.sh text eol=lf
+*.zip binary
+*.joblib binary
+*.png binary
+*.onnx binary
+*.pt binary
+oscillator-study/results/mlruns/** linguist-generated=true
+oscillator-study/results/runs/** linguist-generated=true
+**/evidence/** linguist-generated=true

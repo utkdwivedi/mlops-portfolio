@@ -1,0 +1,19 @@
+=== RUN   TestSplitFiltersFromFlagEscapedAt
+=== RUN   TestSplitFiltersFromFlagEscapedAt/plain
+=== RUN   TestSplitFiltersFromFlagEscapedAt/no_filter
+=== RUN   TestSplitFiltersFromFlagEscapedAt/several_literals
+=== RUN   TestSplitFiltersFromFlagEscapedAt/final_literal
+=== RUN   TestSplitFiltersFromFlagEscapedAt/with_filters
+=== RUN   TestSplitFiltersFromFlagEscapedAt/escaped_backslash
+time="2026-12-30T07:50:25Z" level=warning msg="The part 'TAG=a\\' of the flag input 'TAG=a\\\\@server:0' ends with a double backslash, so we assume you want to escape the backslash before the '@'. That's the only time we do this."
+=== RUN   TestSplitFiltersFromFlagEscapedAt/multiple_separators
+--- PASS: TestSplitFiltersFromFlagEscapedAt (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/plain (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/no_filter (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/several_literals (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/final_literal (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/with_filters (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/escaped_backslash (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/multiple_separators (0.00s)
+PASS
+ok  	github.com/k3d-io/k3d/v5/cmd/util	0.010s

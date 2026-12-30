@@ -1,0 +1,302 @@
+{
+  "started": "2026-12-30T07:21:24+00:00",
+  "namespace": "spring-canary",
+  "service": "spring-probe",
+  "replicas": 5,
+  "target_percent": 20,
+  "baseline": "6879f4d876",
+  "healthy": {
+    "started": "2026-12-30T07:21:32+00:00",
+    "states": [
+      [
+        "2026-12-30T07:21:33+00:00",
+        "Progressing",
+        0,
+        "5856cf5454",
+        "6879f4d876",
+        false
+      ],
+      [
+        "2026-12-30T07:21:38+00:00",
+        "Paused",
+        1,
+        "5856cf5454",
+        "6879f4d876",
+        false
+      ],
+      [
+        "2026-12-30T07:21:56+00:00",
+        "Progressing",
+        2,
+        "5856cf5454",
+        "6879f4d876",
+        false
+      ],
+      [
+        "2026-12-30T07:22:05+00:00",
+        "Progressing",
+        3,
+        "5856cf5454",
+        "6879f4d876",
+        false
+      ],
+      [
+        "2026-12-30T07:22:16+00:00",
+        "Healthy",
+        4,
+        "5856cf5454",
+        "5856cf5454",
+        false
+      ]
+    ],
+    "during_canary": {
+      "base/200": 396,
+      "healthy/200": 93
+    },
+    "candidate": "5856cf5454",
+    "analysis": {
+      "name": "spring-probe-5856cf5454-2-2",
+      "phase": "Successful",
+      "metrics": [
+        {
+          "consecutiveSuccess": 3,
+          "count": 3,
+          "measurements": [
+            {
+              "finishedAt": "2026-12-30T07:21:55Z",
+              "phase": "Successful",
+              "startedAt": "2026-12-30T07:21:55Z",
+              "value": "[0]"
+            },
+            {
+              "finishedAt": "2026-12-30T07:22:00Z",
+              "phase": "Successful",
+              "startedAt": "2026-12-30T07:22:00Z",
+              "value": "[0]"
+            },
+            {
+              "finishedAt": "2026-12-30T07:22:05Z",
+              "phase": "Successful",
+              "startedAt": "2026-12-30T07:22:05Z",
+              "value": "[0]"
+            }
+          ],
+          "metadata": {
+            "ResolvedPrometheusQuery": "(\n  (sum(oscillator_requests_total{namespace=\"spring-canary\", revision=\"5856cf5454\", code=~\"5..\"}) or vector(0))\n  / clamp_min(sum(oscillator_requests_total{namespace=\"spring-canary\", revision=\"5856cf5454\"}),1)\n  and (sum(oscillator_requests_total{namespace=\"spring-canary\", revision=\"5856cf5454\"}) >= 8)\n) or vector(1)\n"
+          },
+          "name": "candidate-5xx-or-insufficient-traffic",
+          "phase": "Successful",
+          "successful": 3
+        }
+      ]
+    },
+    "ready_replicas": {
+      "5856cf5454": 5,
+      "6879f4d876": 0
+    },
+    "after": {
+      "healthy/200": 100
+    },
+    "finished": "2026-12-30T07:22:19+00:00"
+  },
+  "fault": {
+    "started": "2026-12-30T07:22:19+00:00",
+    "states": [
+      [
+        "2026-12-30T07:22:20+00:00",
+        "Progressing",
+        0,
+        "6679cf755",
+        "5856cf5454",
+        false
+      ],
+      [
+        "2026-12-30T07:22:22+00:00",
+        "Paused",
+        1,
+        "6679cf755",
+        "5856cf5454",
+        false
+      ],
+      [
+        "2026-12-30T07:22:40+00:00",
+        "Degraded",
+        0,
+        "6679cf755",
+        "5856cf5454",
+        true
+      ]
+    ],
+    "during_canary": {
+      "fault/503": 71,
+      "healthy/200": 248
+    },
+    "candidate": "6679cf755",
+    "analysis": {
+      "name": "spring-probe-6679cf755-3-2",
+      "phase": "Failed",
+      "metrics": [
+        {
+          "count": 1,
+          "failed": 1,
+          "measurements": [
+            {
+              "finishedAt": "2026-12-30T07:22:40Z",
+              "phase": "Failed",
+              "startedAt": "2026-12-30T07:22:40Z",
+              "value": "[1]"
+            }
+          ],
+          "metadata": {
+            "ResolvedPrometheusQuery": "(\n  (sum(oscillator_requests_total{namespace=\"spring-canary\", revision=\"6679cf755\", code=~\"5..\"}) or vector(0))\n  / clamp_min(sum(oscillator_requests_total{namespace=\"spring-canary\", revision=\"6679cf755\"}),1)\n  and (sum(oscillator_requests_total{namespace=\"spring-canary\", revision=\"6679cf755\"}) >= 8)\n) or vector(1)\n"
+          },
+          "name": "candidate-5xx-or-insufficient-traffic",
+          "phase": "Failed"
+        }
+      ]
+    },
+    "observed_503s": 72.0,
+    "ready_replicas": {
+      "5856cf5454": 5,
+      "6679cf755": 0,
+      "6879f4d876": 0
+    },
+    "after": {
+      "healthy/200": 100
+    },
+    "finished": "2026-12-30T07:22:45+00:00"
+  },
+  "all_background_requests": {
+    "base/200": 631,
+    "healthy/200": 655,
+    "fault/503": 90
+  },
+  "events": [
+    {
+      "at": "2026-12-30T07:21:27Z",
+      "reason": "RolloutAddedToInformer",
+      "message": "Rollout resource added to informer: spring-canary/spring-probe"
+    },
+    {
+      "at": "2026-12-30T07:21:27Z",
+      "reason": "RolloutUpdated",
+      "message": "Rollout updated to revision 1"
+    },
+    {
+      "at": "2026-12-30T07:21:27Z",
+      "reason": "NewReplicaSetCreated",
+      "message": "Created ReplicaSet spring-probe-6879f4d876 (revision 1)"
+    },
+    {
+      "at": "2026-12-30T07:21:27Z",
+      "reason": "RolloutNotCompleted",
+      "message": "Rollout not completed, started update to revision 1 (6879f4d876)"
+    },
+    {
+      "at": "2026-12-30T07:21:27Z",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up ReplicaSet spring-probe-6879f4d876 (revision 1) from 0 to 5"
+    },
+    {
+      "at": "2026-12-30T07:21:27Z",
+      "reason": "RolloutCompleted",
+      "message": "Rollout completed update to revision 1 (6879f4d876): Initial deploy"
+    },
+    {
+      "at": "2026-12-30T07:21:32Z",
+      "reason": "RolloutUpdated",
+      "message": "Rollout updated to revision 2"
+    },
+    {
+      "at": "2026-12-30T07:21:32Z",
+      "reason": "NewReplicaSetCreated",
+      "message": "Created ReplicaSet spring-probe-5856cf5454 (revision 2)"
+    },
+    {
+      "at": "2026-12-30T07:21:32Z",
+      "reason": "RolloutNotCompleted",
+      "message": "Rollout not completed, started update to revision 2 (5856cf5454)"
+    },
+    {
+      "at": "2026-12-30T07:21:32Z",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up ReplicaSet spring-probe-5856cf5454 (revision 2) from 0 to 1"
+    },
+    {
+      "at": "2026-12-30T07:21:37Z",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled down ReplicaSet spring-probe-6879f4d876 (revision 1) from 5 to 4"
+    },
+    {
+      "at": "2026-12-30T07:21:37Z",
+      "reason": "RolloutStepCompleted",
+      "message": "Rollout step 1/4 completed (setWeight: 20)"
+    },
+    {
+      "at": "2026-12-30T07:21:37Z",
+      "reason": "RolloutPaused",
+      "message": "Rollout is paused (CanaryPauseStep)"
+    },
+    {
+      "at": "2026-12-30T07:21:55Z",
+      "reason": "RolloutStepCompleted",
+      "message": "Rollout step 2/4 completed (pause: 18s)"
+    },
+    {
+      "at": "2026-12-30T07:21:55Z",
+      "reason": "RolloutResumed",
+      "message": "Rollout is resumed"
+    },
+    {
+      "at": "2026-12-30T07:21:55Z",
+      "reason": "AnalysisRunRunning",
+      "message": "Step Analysis Run 'spring-probe-5856cf5454-2-2' Status New: 'Running' Previous: ''"
+    },
+    {
+      "at": "2026-12-30T07:22:05Z",
+      "reason": "AnalysisRunSuccessful",
+      "message": "Step Analysis Run 'spring-probe-5856cf5454-2-2' Status New: 'Successful' Previous: 'Running'"
+    },
+    {
+      "at": "2026-12-30T07:22:05Z",
+      "reason": "RolloutStepCompleted",
+      "message": "Rollout step 3/4 completed (analysis)"
+    },
+    {
+      "at": "2026-12-30T07:22:05Z",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up ReplicaSet spring-probe-5856cf5454 (revision 2) from 1 to 2"
+    },
+    {
+      "at": "2026-12-30T07:22:07Z",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled down ReplicaSet spring-probe-6879f4d876 (revision 1) from 4 to 3"
+    },
+    {
+      "at": "2026-12-30T07:22:07Z",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up ReplicaSet spring-probe-5856cf5454 (revision 2) from 2 to 3"
+    },
+    {
+      "at": "2026-12-30T07:22:10Z",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled down ReplicaSet spring-probe-6879f4d876 (revision 1) from 3 to 2"
+    },
+    {
+      "at": "2026-12-30T07:22:10Z",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up ReplicaSet spring-probe-5856cf5454 (revision 2) from 3 to 4"
+    },
+    {
+      "at": "2026-12-30T07:22:13Z",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled down ReplicaSet spring-probe-6879f4d876 (revision 1) from 2 to 1"
+    },
+    {
+      "at": "2026-12-30T07:22:13Z",
+      "reason": "ScalingReplicaSet",
+      "message": "(combined from similar events): Scaled up ReplicaSet spring-probe-5856cf5454 (revision 2) from 4 to 5"
+    }
+  ],
+  "finished": "2026-12-30T07:22:46+00:00"
+}

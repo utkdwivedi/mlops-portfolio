@@ -1,0 +1,136 @@
+[
+  {
+    "id": "8bda03029dc047e5812756f250cd537f",
+    "name": "logistic",
+    "status": "FINISHED",
+    "parameters": {
+      "C": "1",
+      "estimator": "logistic",
+      "folds": "5",
+      "max_iter": "2000",
+      "sampling": "none",
+      "seed": "20261230",
+      "snapshot": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+      "solver": "lbfgs",
+      "version": "1.0.0"
+    },
+    "metrics": {
+      "mean_average_precision": 0.5422516660846195,
+      "mean_roc_auc": 0.7686626109343022,
+      "oof_average_precision": 0.5401310641001397,
+      "oof_recall_at_half": 0.35880022637238257,
+      "oof_roc_auc": 0.7675250240944981,
+      "validation_average_precision": 0.5441509048023372,
+      "validation_roc_auc": 0.7785241636050013
+    },
+    "artifacts": {
+      "logistic.json": "caff6c50399008193d07d938b0b383f7123ea3f3f1559d2927e5e39230f7b5e2",
+      "protocol.json": "04f3e140ee3bb95ffb2d3ce7da64616361e90e14203664c487712fef599d38d9"
+    }
+  },
+  {
+    "id": "22a5ea1668484b0d9d03e5c4b66fc74e",
+    "name": "logistic_ros",
+    "status": "FINISHED",
+    "parameters": {
+      "C": "1",
+      "estimator": "logistic",
+      "folds": "5",
+      "max_iter": "2000",
+      "sampling": "random",
+      "sampling_ratio": "0.6",
+      "seed": "20261230",
+      "snapshot": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+      "solver": "lbfgs",
+      "version": "1.0.0"
+    },
+    "metrics": {
+      "mean_average_precision": 0.5407185493958805,
+      "mean_roc_auc": 0.7684676419381956,
+      "oof_average_precision": 0.5382126219992095,
+      "oof_recall_at_half": 0.46557253348424826,
+      "oof_roc_auc": 0.7676760421277941,
+      "validation_average_precision": 0.5407218482181458,
+      "validation_roc_auc": 0.7766279613694171
+    },
+    "artifacts": {
+      "logistic_ros.json": "c891ce39c011eabb64a8b274cdf1eb4e63c038b2af1cb63bafe507c837869358",
+      "protocol.json": "04f3e140ee3bb95ffb2d3ce7da64616361e90e14203664c487712fef599d38d9"
+    }
+  },
+  {
+    "id": "94e5d9a5e97e4a539b79795caabfdf80",
+    "name": "xgboost",
+    "status": "FINISHED",
+    "parameters": {
+      "colsample_bytree": "0.9",
+      "estimator": "xgboost",
+      "eval_metric": "logloss",
+      "folds": "5",
+      "learning_rate": "0.045",
+      "max_depth": "4",
+      "min_child_weight": "8",
+      "n_estimators": "220",
+      "n_jobs": "2",
+      "objective": "binary:logistic",
+      "reg_lambda": "3",
+      "sampling": "none",
+      "seed": "20261230",
+      "snapshot": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+      "subsample": "0.9",
+      "tree_method": "hist",
+      "version": "1.0.0"
+    },
+    "metrics": {
+      "mean_average_precision": 0.5576782676910911,
+      "mean_roc_auc": 0.7812720021118735,
+      "oof_average_precision": 0.5571275064330528,
+      "oof_recall_at_half": 0.3659686851537446,
+      "oof_roc_auc": 0.7809694805787362,
+      "validation_average_precision": 0.5426083729733493,
+      "validation_roc_auc": 0.7825722617991873
+    },
+    "artifacts": {
+      "protocol.json": "04f3e140ee3bb95ffb2d3ce7da64616361e90e14203664c487712fef599d38d9",
+      "xgboost.json": "912b2960160e024607ed50b6b05a2898a67b7e3916a9fa6913241589c59bd359"
+    }
+  },
+  {
+    "id": "c9b8876e12834a7297425cc9015b6b8d",
+    "name": "xgboost_ros",
+    "status": "FINISHED",
+    "parameters": {
+      "colsample_bytree": "0.9",
+      "estimator": "xgboost",
+      "eval_metric": "logloss",
+      "folds": "5",
+      "learning_rate": "0.045",
+      "max_depth": "4",
+      "min_child_weight": "8",
+      "n_estimators": "220",
+      "n_jobs": "2",
+      "objective": "binary:logistic",
+      "reg_lambda": "3",
+      "sampling": "random",
+      "sampling_ratio": "0.6",
+      "seed": "20261230",
+      "snapshot": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+      "subsample": "0.9",
+      "tree_method": "hist",
+      "version": "1.0.0"
+    },
+    "metrics": {
+      "mean_average_precision": 0.555559941503481,
+      "mean_roc_auc": 0.7796915264866835,
+      "oof_average_precision": 0.555100913561531,
+      "oof_recall_at_half": 0.5017921146953405,
+      "oof_roc_auc": 0.7794497472608737,
+      "validation_average_precision": 0.5462960439397314,
+      "validation_roc_auc": 0.7820138530205725
+    },
+    "artifacts": {
+      "protocol.json": "04f3e140ee3bb95ffb2d3ce7da64616361e90e14203664c487712fef599d38d9",
+      "xgboost_ros.json": "50cf7fedb2cfe06a8b18a272729fdd923a4af4c7d038db69e89ba0447d26b98f"
+    }
+  }
+]

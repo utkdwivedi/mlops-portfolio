@@ -1,0 +1,7 @@
+{
+  "backend": "Moto local S3",
+  "version_id": "33d94f98-f8e7-4998-8ff8-cefbe1ef5f9b",
+  "key": "models/f336c229d886bb0f284c1c09951f7bd678f52d1a5038a37e93d0c847fbde3794/spring.onnx",
+  "sha256": "f336c229d886bb0f284c1c09951f7bd678f52d1a5038a37e93d0c847fbde3794",
+  "latest_bypassed": true
+}

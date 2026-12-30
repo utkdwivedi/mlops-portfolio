@@ -1,0 +1,39 @@
+=== RUN   TestFilterNodesLoadBalancer
+=== RUN   TestFilterNodesLoadBalancer/first
+    filter_test.go:53: 
+        	Error Trace:	/var/tmp/osc-phase3-9302/phase6/order/pkg/util/filter_test.go:53
+        	Error:      	"[0x32fd9cf74a80]" should have 2 item(s), but has 1
+        	Test:       	TestFilterNodesLoadBalancer/first
+=== RUN   TestFilterNodesLoadBalancer/middle
+    filter_test.go:53: 
+        	Error Trace:	/var/tmp/osc-phase3-9302/phase6/order/pkg/util/filter_test.go:53
+        	Error:      	"[0x32fd9cf748c0 0x32fd9cf74a80]" should have 3 item(s), but has 2
+        	Test:       	TestFilterNodesLoadBalancer/middle
+=== RUN   TestFilterNodesLoadBalancer/last
+=== RUN   TestFilterNodesLoadBalancer/repeated
+    filter_test.go:53: 
+        	Error Trace:	/var/tmp/osc-phase3-9302/phase6/order/pkg/util/filter_test.go:53
+        	Error:      	"[0x32fd9cf74a80]" should have 2 item(s), but has 1
+        	Test:       	TestFilterNodesLoadBalancer/repeated
+=== RUN   TestFilterNodesLoadBalancer/all_takes_precedence
+    filter_test.go:53: 
+        	Error Trace:	/var/tmp/osc-phase3-9302/phase6/order/pkg/util/filter_test.go:53
+        	Error:      	"[0x32fd9cf74a80]" should have 3 item(s), but has 1
+        	Test:       	TestFilterNodesLoadBalancer/all_takes_precedence
+=== RUN   TestFilterNodesLoadBalancer/missing_load_balancer
+=== RUN   TestFilterNodesLoadBalancer/invalid_subsequent_filter
+    filter_test.go:66: 
+        	Error Trace:	/var/tmp/osc-phase3-9302/phase6/order/pkg/util/filter_test.go:66
+        	Error:      	An error is expected but got nil.
+        	Test:       	TestFilterNodesLoadBalancer/invalid_subsequent_filter
+--- FAIL: TestFilterNodesLoadBalancer (0.00s)
+    --- FAIL: TestFilterNodesLoadBalancer/first (0.00s)
+    --- FAIL: TestFilterNodesLoadBalancer/middle (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/last (0.00s)
+    --- FAIL: TestFilterNodesLoadBalancer/repeated (0.00s)
+    --- FAIL: TestFilterNodesLoadBalancer/all_takes_precedence (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/missing_load_balancer (0.00s)
+    --- FAIL: TestFilterNodesLoadBalancer/invalid_subsequent_filter (0.00s)
+FAIL
+FAIL	github.com/k3d-io/k3d/v5/pkg/util	0.005s
+FAIL

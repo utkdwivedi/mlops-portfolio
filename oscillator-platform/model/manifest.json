@@ -1,0 +1,26 @@
+{
+  "version": "spring-1.0.0",
+  "trial": "run102",
+  "mlflow_run": "8ead1b638f54465aa3a4c7438f924d78",
+  "sha256": "f336c229d886bb0f284c1c09951f7bd678f52d1a5038a37e93d0c847fbde3794",
+  "input": "t_zeta_omega",
+  "output": "x_v",
+  "domain": {
+    "time_s": [
+      0,
+      6
+    ],
+    "damping_ratio": [
+      0.05,
+      0.45
+    ],
+    "omega_rad_s": [
+      0.8,
+      1.8
+    ]
+  },
+  "initial": {
+    "displacement_m": 1,
+    "velocity_m_s": 0
+  }
+}

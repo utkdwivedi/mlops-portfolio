@@ -1,0 +1,9 @@
+artifact_location: file:./results/mlruns/894332450577062577
+creation_time: 1798572189845
+effective_trace_archival_retention: null
+experiment_id: '894332450577062577'
+last_update_time: 1798572189845
+lifecycle_stage: active
+name: Damped spring residual study
+trace_location: null
+workspace: default

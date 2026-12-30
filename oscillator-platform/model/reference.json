@@ -1,0 +1,26 @@
+{
+  "feature": "damping_ratio",
+  "upper_cuts": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4
+  ],
+  "counts": [
+    2498,
+    2501,
+    2486,
+    2471,
+    2512,
+    2601,
+    2481,
+    2450
+  ],
+  "source_sha256": "dace09a9b14337467176734ab0b18b768d205a98b8cd5136db561ba222daf08d",
+  "window": 256,
+  "threshold": 0.25,
+  "smoothing": 0.5
+}

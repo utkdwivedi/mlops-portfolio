@@ -1,0 +1,73 @@
+{
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "key": "run102",
+  "onnx_sha256": "f336c229d886bb0f284c1c09951f7bd678f52d1a5038a37e93d0c847fbde3794",
+  "ort_version": "1.32.0",
+  "parity_max_abs_x_v": [
+    8.344650268554688e-07,
+    8.642673492431641e-07
+  ],
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "test_rows": 1600000,
+  "threads": 1,
+  "timings": [
+    {
+      "batch": 1,
+      "calls": 1000,
+      "engine": "PyTorch",
+      "p50_ms": 0.1021,
+      "p95_ms": 0.229515
+    },
+    {
+      "batch": 1,
+      "calls": 1000,
+      "engine": "ONNX Runtime",
+      "p50_ms": 0.0309,
+      "p95_ms": 0.07712999999999988
+    },
+    {
+      "batch": 32,
+      "calls": 1000,
+      "engine": "PyTorch",
+      "p50_ms": 0.1187,
+      "p95_ms": 0.3203599999999999
+    },
+    {
+      "batch": 32,
+      "calls": 1000,
+      "engine": "ONNX Runtime",
+      "p50_ms": 0.04315,
+      "p95_ms": 0.12052999999999997
+    },
+    {
+      "batch": 256,
+      "calls": 1000,
+      "engine": "PyTorch",
+      "p50_ms": 0.1711,
+      "p95_ms": 0.320425
+    },
+    {
+      "batch": 256,
+      "calls": 1000,
+      "engine": "ONNX Runtime",
+      "p50_ms": 0.0964,
+      "p95_ms": 0.1620049999999999
+    },
+    {
+      "batch": 1024,
+      "calls": 1000,
+      "engine": "PyTorch",
+      "p50_ms": 0.35895,
+      "p95_ms": 0.6258999999999998
+    },
+    {
+      "batch": 1024,
+      "calls": 1000,
+      "engine": "ONNX Runtime",
+      "p50_ms": 0.2687,
+      "p95_ms": 0.39591
+    }
+  ],
+  "torch_version": "2.11.0+cpu"
+}

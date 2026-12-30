@@ -1,0 +1,32 @@
+{
+  "cases": 75000,
+  "exact_initial_values": true,
+  "finite": true,
+  "manifest": "dace09a9b14337467176734ab0b18b768d205a98b8cd5136db561ba222daf08d",
+  "overlap": {
+    "train_test": 0,
+    "train_val": 0,
+    "val_test": 0
+  },
+  "rows": 2400000,
+  "splits": {
+    "test": {
+      "cases": 50000,
+      "inputs_sha256": "b30156c44d2db35a5eae008c472b3cfd0e3c15f4b17bbc80ffe5fc2cbddc76eb",
+      "outputs_sha256": "145b0838df3a634965cdac2d694e95ccfd376e7f0da3a00339fa0634c07996ad",
+      "rows": 1600000
+    },
+    "train": {
+      "cases": 20000,
+      "inputs_sha256": "5aba03e6fc770d3e6b6f238b72dbb0fdbf007e4467bdcd448fdf6be44b19b253",
+      "outputs_sha256": "d5fe187ecfcb5e8a3db6d993616787ac54a7f5293f37826dbc143107b13685ac",
+      "rows": 640000
+    },
+    "val": {
+      "cases": 5000,
+      "inputs_sha256": "d10db70b0ff966b5ee5fc291bb3f0321afaff9785e374e0281aabd19a5c3c93b",
+      "outputs_sha256": "9839865b2b391a7b99c1744e86431e79d15682a954e96fe0b6506e09721d6935",
+      "rows": 160000
+    }
+  }
+}

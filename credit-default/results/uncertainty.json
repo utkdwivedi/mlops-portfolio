@@ -1,0 +1,24 @@
+{
+  "method": "95% percentile bootstrap of held-out profile groups, fixed model and cutoffs",
+  "seed": 20261232,
+  "profiles": 5817,
+  "draws": 1000,
+  "intervals": {
+    "roc_auc": [
+      0.7685522344378649,
+      0.7968705914808675
+    ],
+    "recall": [
+      0.697169619132753,
+      0.749265727124183
+    ],
+    "precision": [
+      0.37569247510565956,
+      0.4152893777345649
+    ],
+    "recall_gain": [
+      0.33075565625279607,
+      0.4015045017686986
+    ]
+  }
+}

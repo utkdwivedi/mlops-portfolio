@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.joblib binary
+*.zip binary
+*.png binary
+results/*.json -text
+model/*.json -text

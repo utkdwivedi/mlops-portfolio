@@ -1,0 +1,45 @@
+{
+  "curve": [
+    {
+      "batch_objective": 0.005132952705025673,
+      "probe_mse": 0.00467336131259799,
+      "step": 200
+    },
+    {
+      "batch_objective": 0.0012533789267763495,
+      "probe_mse": 0.0011539190309122205,
+      "step": 400
+    },
+    {
+      "batch_objective": 0.0007651062915101647,
+      "probe_mse": 0.0006672509480267763,
+      "step": 600
+    },
+    {
+      "batch_objective": 0.000586987822316587,
+      "probe_mse": 0.0006029817741364241,
+      "step": 800
+    }
+  ],
+  "id": "4e309905ef6f4d2abfc790dbe220c3b9",
+  "inputs": {
+    "config_sha": "ff2674498b380d6a862dbf7a35c1e1f5c489cb7b7c88c1d5c3ba8897e728b116",
+    "data_sha": "91ed3290110ff51769761cdf4f0f4102b612e7df0729fce70db1559d0461f3ea",
+    "source_sha": "759e98ec3213345d876a4406690afdcf58c617aa026b0beebe87d7a95c27876f",
+    "trainer_sha": "7e67c96ad57c25b31d274129291ccab85772439b6acd755698723c1f182ef5f0"
+  },
+  "model_sha": "aa1bab92c99ef0b73ac293cc48a085f4bd2d6523bf083353e5bf20511d76c3d3",
+  "scores": {
+    "chosen_step": 800,
+    "train_and_log_seconds": 1.882417599998007,
+    "val_mse": 0.0005739533226005733
+  },
+  "settings": {
+    "family": "PINN",
+    "feature": "phase",
+    "key": "run026",
+    "seed": 251,
+    "weight": 0.03,
+    "width": 24
+  }
+}

@@ -1,0 +1,19 @@
+=== RUN   TestFilterNodesLoadBalancer
+=== RUN   TestFilterNodesLoadBalancer/first
+=== RUN   TestFilterNodesLoadBalancer/middle
+=== RUN   TestFilterNodesLoadBalancer/last
+=== RUN   TestFilterNodesLoadBalancer/repeated
+=== RUN   TestFilterNodesLoadBalancer/all_takes_precedence
+time="2026-12-30T07:50:12Z" level=warning msg="Node filter 'all' set, but more were specified in '[loadbalancer all]'"
+=== RUN   TestFilterNodesLoadBalancer/missing_load_balancer
+=== RUN   TestFilterNodesLoadBalancer/invalid_subsequent_filter
+--- PASS: TestFilterNodesLoadBalancer (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/first (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/middle (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/last (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/repeated (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/all_takes_precedence (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/missing_load_balancer (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/invalid_subsequent_filter (0.00s)
+PASS
+ok  	github.com/k3d-io/k3d/v5/pkg/util	0.005s

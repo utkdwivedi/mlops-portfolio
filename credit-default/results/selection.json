@@ -1,0 +1,90 @@
+{
+  "rows": 30000,
+  "profiles": 29183,
+  "development": 23962,
+  "test": 6038,
+  "development_defaults": 5301,
+  "test_id_hash": "83500fb5489ed22866f49f0c939ec0ce0712ecbf70bcfee0be25605f031a210f",
+  "winner": "xgboost",
+  "threshold": 0.17452090978622437,
+  "models": [
+    {
+      "candidate": "xgboost",
+      "run_id": "94e5d9a5e97e4a539b79795caabfdf80",
+      "mean_roc_auc": 0.7812720021118735,
+      "mean_average_precision": 0.5576782676910911,
+      "oof_roc_auc": 0.7809694805787362,
+      "oof_average_precision": 0.5571275064330528,
+      "oof_recall_at_half": 0.3659686851537446
+    },
+    {
+      "candidate": "xgboost_ros",
+      "run_id": "c9b8876e12834a7297425cc9015b6b8d",
+      "mean_roc_auc": 0.7796915264866835,
+      "mean_average_precision": 0.555559941503481,
+      "oof_roc_auc": 0.7794497472608737,
+      "oof_average_precision": 0.555100913561531,
+      "oof_recall_at_half": 0.5017921146953405
+    },
+    {
+      "candidate": "logistic",
+      "run_id": "8bda03029dc047e5812756f250cd537f",
+      "mean_roc_auc": 0.7686626109343022,
+      "mean_average_precision": 0.5422516660846195,
+      "oof_roc_auc": 0.7675250240944981,
+      "oof_average_precision": 0.5401310641001397,
+      "oof_recall_at_half": 0.35880022637238257
+    },
+    {
+      "candidate": "logistic_ros",
+      "run_id": "22a5ea1668484b0d9d03e5c4b66fc74e",
+      "mean_roc_auc": 0.7684676419381956,
+      "mean_average_precision": 0.5407185493958805,
+      "oof_roc_auc": 0.7676760421277941,
+      "oof_average_precision": 0.5382126219992095,
+      "oof_recall_at_half": 0.46557253348424826
+    }
+  ],
+  "baseline": {
+    "threshold": 0.5,
+    "precision": 0.6821378340365682,
+    "recall": 0.3659686851537446,
+    "false_positive_rate": 0.048443277423503565,
+    "alerts": 2844,
+    "tn": 17757,
+    "fp": 904,
+    "fn": 3361,
+    "tp": 1940,
+    "matrix": [
+      [
+        17757,
+        904
+      ],
+      [
+        3361,
+        1940
+      ]
+    ]
+  },
+  "selected": {
+    "threshold": 0.17452090978622437,
+    "precision": 0.40002111486486486,
+    "recall": 0.7147707979626485,
+    "false_positive_rate": 0.3045388778736402,
+    "alerts": 9472,
+    "tn": 12978,
+    "fp": 5683,
+    "fn": 1512,
+    "tp": 3789,
+    "matrix": [
+      [
+        12978,
+        5683
+      ],
+      [
+        1512,
+        3789
+      ]
+    ]
+  }
+}

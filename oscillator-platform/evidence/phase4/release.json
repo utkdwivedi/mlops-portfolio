@@ -1,0 +1,36 @@
+{
+  "scans": [
+    {
+      "image": "oscillator:1.2.0",
+      "digest": [
+        "oscillator@sha256:21719db1133308c36528d19f1773c603807162d396d43a4518c117262e778bf8"
+      ],
+      "trivy": "0.77.0",
+      "created": "2026-12-30T07:11:53.181089218Z",
+      "fixable_high_or_critical": 0
+    },
+    {
+      "image": "oscillator:1.2.1",
+      "digest": [
+        "oscillator@sha256:9e4d6a8c091eea33f558a2c8dd647e63449795fa17012d8d9da5ae9c1cf0679f"
+      ],
+      "trivy": "0.77.0",
+      "created": "2026-12-30T07:23:47.107672982Z",
+      "fixable_high_or_critical": 0
+    }
+  ],
+  "serving": [
+    {
+      "pod": "oscillator-5bcd555fc7-5nj56",
+      "image": "localhost:15050/oscillator@sha256:21719db1133308c36528d19f1773c603807162d396d43a4518c117262e778bf8",
+      "started": "2026-12-30T07:14:00Z"
+    },
+    {
+      "pod": "oscillator-5bcd555fc7-dfpwm",
+      "image": "localhost:15050/oscillator@sha256:21719db1133308c36528d19f1773c603807162d396d43a4518c117262e778bf8",
+      "started": "2026-12-30T07:14:08Z"
+    }
+  ],
+  "gitops": "717602359ec1bb50d8b5feb2b322d99197dfb96a",
+  "tests": "19 passed, 1 warning in 0.96s"
+}

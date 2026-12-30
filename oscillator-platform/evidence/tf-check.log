@@ -1,0 +1,9 @@
+Success! The configuration is valid.
+
+tests/lab.tftest.hcl... in progress
+  run "plan_without_aws"... pass
+  run "reject_open_ssh"... pass
+tests/lab.tftest.hcl... tearing down
+tests/lab.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.

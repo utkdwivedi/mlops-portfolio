@@ -1,0 +1,120 @@
+go version go1.27.5 linux/amd64
+BASE: OK
+k3d-base.tar.gz: OK
+01-order/change.patch: OK
+02-escape/change.patch: OK
+01-order/fix.diff: OK
+01-order/tests.diff: OK
+02-escape/fix.diff: OK
+02-escape/tests.diff: OK
+Testing 01-order
+    --- FAIL: TestFilterNodesLoadBalancer/first (0.00s)
+    --- FAIL: TestFilterNodesLoadBalancer/middle (0.00s)
+    --- FAIL: TestFilterNodesLoadBalancer/repeated (0.00s)
+    --- FAIL: TestFilterNodesLoadBalancer/all_takes_precedence (0.00s)
+    --- FAIL: TestFilterNodesLoadBalancer/invalid_subsequent_filter (0.00s)
+=== RUN   TestFilterNodesLoadBalancer
+=== RUN   TestFilterNodesLoadBalancer/first
+=== RUN   TestFilterNodesLoadBalancer/middle
+=== RUN   TestFilterNodesLoadBalancer/last
+=== RUN   TestFilterNodesLoadBalancer/repeated
+=== RUN   TestFilterNodesLoadBalancer/all_takes_precedence
+time="2026-12-30T13:42:35Z" level=warning msg="Node filter 'all' set, but more were specified in '[loadbalancer all]'"
+=== RUN   TestFilterNodesLoadBalancer/missing_load_balancer
+=== RUN   TestFilterNodesLoadBalancer/invalid_subsequent_filter
+--- PASS: TestFilterNodesLoadBalancer (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/first (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/middle (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/last (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/repeated (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/all_takes_precedence (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/missing_load_balancer (0.00s)
+    --- PASS: TestFilterNodesLoadBalancer/invalid_subsequent_filter (0.00s)
+PASS
+ok  	github.com/k3d-io/k3d/v5/pkg/util	0.005s
+?   	github.com/k3d-io/k3d/v5	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/cluster	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/config	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/debug	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/image	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/kubeconfig	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/node	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/registry	[no test files]
+ok  	github.com/k3d-io/k3d/v5/cmd/util	0.017s
+?   	github.com/k3d-io/k3d/v5/cmd/util/config	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/actions	[no test files]
+ok  	github.com/k3d-io/k3d/v5/pkg/client	0.020s
+ok  	github.com/k3d-io/k3d/v5/pkg/config	0.072s
+?   	github.com/k3d-io/k3d/v5/pkg/config/types	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha2	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha3	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha4	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha5	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/logger	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes	[no test files]
+ok  	github.com/k3d-io/k3d/v5/pkg/runtimes/docker	0.148s
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes/errors	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes/types	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes/util	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types/fixes	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types/k3s	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types/k8s	[no test files]
+ok  	github.com/k3d-io/k3d/v5/pkg/util	0.006s
+ok  	github.com/k3d-io/k3d/v5/version	0.942s
+Testing 02-escape
+    --- FAIL: TestSplitFiltersFromFlagEscapedAt/no_filter (0.00s)
+    --- FAIL: TestSplitFiltersFromFlagEscapedAt/several_literals (0.00s)
+    --- FAIL: TestSplitFiltersFromFlagEscapedAt/final_literal (0.00s)
+=== RUN   TestSplitFiltersFromFlagEscapedAt
+=== RUN   TestSplitFiltersFromFlagEscapedAt/plain
+=== RUN   TestSplitFiltersFromFlagEscapedAt/no_filter
+=== RUN   TestSplitFiltersFromFlagEscapedAt/several_literals
+=== RUN   TestSplitFiltersFromFlagEscapedAt/final_literal
+=== RUN   TestSplitFiltersFromFlagEscapedAt/with_filters
+=== RUN   TestSplitFiltersFromFlagEscapedAt/escaped_backslash
+time="2026-12-30T13:43:02Z" level=warning msg="The part 'TAG=a\\' of the flag input 'TAG=a\\\\@server:0' ends with a double backslash, so we assume you want to escape the backslash before the '@'. That's the only time we do this."
+=== RUN   TestSplitFiltersFromFlagEscapedAt/multiple_separators
+--- PASS: TestSplitFiltersFromFlagEscapedAt (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/plain (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/no_filter (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/several_literals (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/final_literal (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/with_filters (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/escaped_backslash (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/multiple_separators (0.00s)
+PASS
+ok  	github.com/k3d-io/k3d/v5/cmd/util	0.008s
+?   	github.com/k3d-io/k3d/v5	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/cluster	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/config	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/debug	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/image	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/kubeconfig	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/node	[no test files]
+?   	github.com/k3d-io/k3d/v5/cmd/registry	[no test files]
+ok  	github.com/k3d-io/k3d/v5/cmd/util	0.023s
+?   	github.com/k3d-io/k3d/v5/cmd/util/config	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/actions	[no test files]
+ok  	github.com/k3d-io/k3d/v5/pkg/client	0.011s
+ok  	github.com/k3d-io/k3d/v5/pkg/config	0.022s
+?   	github.com/k3d-io/k3d/v5/pkg/config/types	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha2	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha3	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha4	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/config/v1alpha5	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/logger	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes	[no test files]
+ok  	github.com/k3d-io/k3d/v5/pkg/runtimes/docker	0.140s
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes/errors	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes/types	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/runtimes/util	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types/fixes	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types/k3s	[no test files]
+?   	github.com/k3d-io/k3d/v5/pkg/types/k8s	[no test files]
+ok  	github.com/k3d-io/k3d/v5/pkg/util	0.004s
+ok  	github.com/k3d-io/k3d/v5/version	0.901s
+Both patch replays passed.

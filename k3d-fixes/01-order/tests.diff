@@ -1,0 +1,74 @@
+diff --git a/pkg/util/filter_test.go b/pkg/util/filter_test.go
+new file mode 100644
+index 0000000..bbc9a29
+--- /dev/null
++++ b/pkg/util/filter_test.go
+@@ -0,0 +1,68 @@
++/*
++Copyright © 2020-2023 The k3d Author(s)
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in
++all copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
++THE SOFTWARE.
++*/
++
++package util
++
++import (
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	k3d "github.com/k3d-io/k3d/v5/pkg/types"
++)
++
++func TestFilterNodesLoadBalancer(t *testing.T) {
++	server := &k3d.Node{Role: k3d.ServerRole}
++	agent := &k3d.Node{Role: k3d.AgentRole}
++	lb := &k3d.Node{Role: k3d.LoadBalancerRole}
++	nodes := []*k3d.Node{server, agent, lb}
++
++	for _, tt := range []struct {
++		name    string
++		filters []string
++		want    []*k3d.Node
++	}{
++		{"first", []string{"loadbalancer", "server:0"}, []*k3d.Node{lb, server}},
++		{"middle", []string{"agent:*", "loadbalancer", "server:0"}, []*k3d.Node{agent, lb, server}},
++		{"last", []string{"agent:0", "loadbalancer"}, []*k3d.Node{agent, lb}},
++		{"repeated", []string{"loadbalancer", "agent:0", "loadbalancer"}, []*k3d.Node{lb, agent}},
++		{"all takes precedence", []string{"loadbalancer", "all"}, nodes},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			got, err := FilterNodes(nodes, tt.filters)
++			require.NoError(t, err)
++			require.Len(t, got, len(tt.want))
++			for i, node := range tt.want {
++				require.Same(t, node, got[i])
++			}
++		})
++	}
++
++	t.Run("missing load balancer", func(t *testing.T) {
++		_, err := FilterNodes(nodes[:2], []string{"loadbalancer", "server:0"})
++		require.Error(t, err)
++	})
++	t.Run("invalid subsequent filter", func(t *testing.T) {
++		_, err := FilterNodes(nodes, []string{"loadbalancer", "server:1"})
++		require.Error(t, err)
++	})
++}

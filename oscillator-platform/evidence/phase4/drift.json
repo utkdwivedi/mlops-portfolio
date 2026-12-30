@@ -1,0 +1,84 @@
+{
+  "started": "2026-12-30T07:27:08.474937+00:00",
+  "synthetic": true,
+  "points_per_stage": 6144,
+  "request_trace": {
+    "logql": "{app=\"oscillator\",scope=\"stable\"} |= \"ccf101cdd0bd4cb483c79b7b93816be7\"",
+    "request_id": "ccf101cdd0bd4cb483c79b7b93816be7",
+    "event": {
+      "request_id": "ccf101cdd0bd4cb483c79b7b93816be7",
+      "path": "/predict",
+      "code": 422,
+      "model_version": "spring-1.0.0",
+      "count": 0,
+      "duration_ms": 1.5095
+    }
+  },
+  "balanced": {
+    "window_completed": {
+      "oscillator-5bcd555fc7-5nj56": 1798615629.675548,
+      "oscillator-5bcd555fc7-dfpwm": 1798615629.7055452
+    },
+    "psi": {
+      "oscillator-5bcd555fc7-5nj56": 0.0002814714049540524,
+      "oscillator-5bcd555fc7-dfpwm": 0.0002814714049540524
+    },
+    "recorded_max": 0.0002814714049540524
+  },
+  "shifted": {
+    "window_completed": {
+      "oscillator-5bcd555fc7-5nj56": 1798615634.8568208,
+      "oscillator-5bcd555fc7-dfpwm": 1798615634.8268545
+    },
+    "psi": {
+      "oscillator-5bcd555fc7-5nj56": 5.411866545071576,
+      "oscillator-5bcd555fc7-dfpwm": 5.411866545071576
+    },
+    "recorded_max": 5.411866545071576
+  },
+  "firing": {
+    "id": 1,
+    "fingerprint": "da6ebbb2ab3fe0e4",
+    "started": "2026-12-30T07:27:26.097Z",
+    "title": "Review oscillator damping drift before considering retraining",
+    "category": "retraining review",
+    "state": "firing",
+    "value": "5.411866545071576",
+    "deliveries": 1,
+    "updated": 1798615648
+  },
+  "retry": {
+    "id": 1,
+    "fingerprint": "da6ebbb2ab3fe0e4",
+    "started": "2026-12-30T07:27:26.097Z",
+    "title": "Review oscillator damping drift before considering retraining",
+    "category": "retraining review",
+    "state": "firing",
+    "value": "5.411866545071576",
+    "deliveries": 2,
+    "updated": 1798615649
+  },
+  "restored": {
+    "window_completed": {
+      "oscillator-5bcd555fc7-5nj56": 1798615649.2209184,
+      "oscillator-5bcd555fc7-dfpwm": 1798615649.2254214
+    },
+    "psi": {
+      "oscillator-5bcd555fc7-5nj56": 0.0002814714049540524,
+      "oscillator-5bcd555fc7-dfpwm": 0.0002814714049540524
+    },
+    "recorded_max": 0.0002814714049540524
+  },
+  "resolved": {
+    "id": 1,
+    "fingerprint": "da6ebbb2ab3fe0e4",
+    "started": "2026-12-30T07:27:26.097Z",
+    "title": "Review oscillator damping drift before considering retraining",
+    "category": "retraining review",
+    "state": "resolved",
+    "value": "5.411866545071576",
+    "deliveries": 3,
+    "updated": 1798615653
+  },
+  "finished": "2026-12-30T07:27:33.243505+00:00"
+}

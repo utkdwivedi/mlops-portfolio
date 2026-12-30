@@ -1,0 +1,10 @@
+replicas: 2
+image:
+  repository: docker.io/library/oscillator
+  tag: "1.2.0"
+  digest: ""
+  pullSecret: ""
+modelConfigMap: ""
+resources:
+  requests: {cpu: 75m, memory: 96Mi}
+  limits: {cpu: "1", memory: 384Mi}

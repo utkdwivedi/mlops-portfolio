@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-30T07:33:19.459749+00:00",
+  "original_pods": [
+    "oscillator-5bcd555fc7-5nj56",
+    "oscillator-5bcd555fc7-dfpwm"
+  ],
+  "current_pods": [
+    "oscillator-5bcd555fc7-7l7j6",
+    "oscillator-5bcd555fc7-cq4lj"
+  ],
+  "available_panels": 10,
+  "recovered_issue": 1,
+  "recovered_request": "ccf101cdd0bd4cb483c79b7b93816be7",
+  "historical_throughput": [
+    1798615326,
+    "200"
+  ],
+  "release": "1.2.0"
+}

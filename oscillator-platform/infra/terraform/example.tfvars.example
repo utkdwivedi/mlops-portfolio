@@ -1,0 +1,11 @@
+# Offline example. Supply real IDs only in a private ignored tfvars file.
+region = "us-east-1"
+admin_cidr = "192.0.2.1/32"
+public_subnet_id = "subnet-0123456789abcdef0"
+vpc_id = "vpc-0123456789abcdef0"
+ami_id = "ami-0123456789abcdef0"
+key_name = "example"
+budget_email = "example@example.invalid"
+monthly_usd = 10
+github_repo = "sample/oscillator"
+github_oidc_arn = "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"

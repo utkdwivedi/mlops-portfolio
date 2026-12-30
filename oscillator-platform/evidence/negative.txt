@@ -1,0 +1,6 @@
+Blocked release: model SHA-256 mismatch
+validatingpolicy.policies.kyverno.io/oscillator-require-pinned-image unchanged
+Error from server: error when creating "gitops/policies/negative.yaml": admission webhook "vpol.validate.kyverno.svc-fail" denied the request: Policy oscillator-require-pinned-image failed: Oscillator needs explicit image versions or SHA256 digests.
+pod/policy-negative-test created (server dry run)
+Unrelated age key denied.
+Flux-decrypted sample matches the expected value.

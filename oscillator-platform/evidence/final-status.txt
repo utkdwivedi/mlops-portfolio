@@ -1,0 +1,23 @@
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/oscillator   2/2     2            2           11h
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/oscillator-55c9ccfcdf-t84fn   1/1     Running   0          60s
+pod/oscillator-55c9ccfcdf-tvcj4   1/1     Running   0          52s
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/oscillator       ClusterIP   10.43.46.159    <none>        80/TCP         11h
+service/oscillator-lab   NodePort    10.43.196.239   <none>        80:31814/TCP   11h
+NAME                                                URL                               AGE   READY   STATUS
+gitrepository.source.toolkit.fluxcd.io/oscillator   http://172.19.0.1:19418/lab.git   11h   True    stored artifact for revision 'main@sha1:88469c7a2cac2144384fd6ac2113d76f02f6eaec'
+
+NAME                                                   AGE   READY   STATUS
+kustomization.kustomize.toolkit.fluxcd.io/oscillator   11h   True    Applied revision: main@sha1:88469c7a2cac2144384fd6ac2113d76f02f6eaec
+
+NAME                                            AGE   READY   STATUS
+helmrelease.helm.toolkit.fluxcd.io/oscillator   11h   True    Helm upgrade succeeded for release oscillator/oscillator.v26 with chart oscillator@1.1.0+88469c7a2cac
+{"status":"ready","model_version":"spring-1.0.0","sha256":"f336c229d886bb0f284c1c09951f7bd678f52d1a5038a37e93d0c847fbde3794","mlflow_run":"8ead1b638f54465aa3a4c7438f924d78","release":"1.1.0"}
+NAME                          IMAGE
+oscillator-55c9ccfcdf-t84fn   localhost:15050/oscillator@sha256:836eae8588eba0d6085934ec6a2b449fc2fc539c20247b3dbaf4d01efb5ff4e4
+oscillator-55c9ccfcdf-tvcj4   localhost:15050/oscillator@sha256:836eae8588eba0d6085934ec6a2b449fc2fc539c20247b3dbaf4d01efb5ff4e4
+f336c229d886bb0f284c1c09951f7bd678f52d1a5038a37e93d0c847fbde3794  -

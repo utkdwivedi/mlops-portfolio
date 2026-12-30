@@ -1,0 +1,21 @@
+{
+  "LIMIT_BAL": 90000,
+  "BILL_AMT1": 17600,
+  "BILL_AMT2": 19000,
+  "BILL_AMT3": 16500,
+  "BILL_AMT4": 14600,
+  "BILL_AMT5": 22500,
+  "BILL_AMT6": 19100,
+  "PAY_AMT1": 3200,
+  "PAY_AMT2": 2500,
+  "PAY_AMT3": 3000,
+  "PAY_AMT4": 5000,
+  "PAY_AMT5": 3100,
+  "PAY_AMT6": 2050,
+  "PAY_0": 0,
+  "PAY_2": 0,
+  "PAY_3": 0,
+  "PAY_4": 0,
+  "PAY_5": 0,
+  "PAY_6": 0
+}

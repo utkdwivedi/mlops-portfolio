@@ -1,0 +1,26 @@
+---
+- name: Offline verification of the model artifact and release template
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    model_sha: "f336c229d886bb0f284c1c09951f7bd678f52d1a5038a37e93d0c847fbde3794"
+    model_version: fixture-version
+    aws_region: us-east-1
+    ecr_registry: 123456789012.dkr.ecr.us-east-1.amazonaws.com
+    model_bucket: oscillator-fixture
+  tasks:
+    - name: Hash the shipped artifact
+      ansible.builtin.stat:
+        path: "{{ playbook_dir }}/../../model/spring.onnx"
+        checksum_algorithm: sha256
+      register: model
+    - name: Compare with the expected model
+      ansible.builtin.assert:
+        that: model.stat.checksum == model_sha
+    - name: Render and validate synchronization shell syntax without cloud access
+      ansible.builtin.template:
+        src: sync.sh.j2
+        dest: /tmp/oscillator-test-sync
+        mode: '0700'
+        validate: /bin/bash -n %s

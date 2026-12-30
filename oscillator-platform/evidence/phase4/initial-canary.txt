@@ -1,0 +1,14 @@
+['2026-12-30T07:19:52+00:00', 'Progressing', 0, 'b6874d66c', 'c649c6c59', False]
+['2026-12-30T07:19:57+00:00', 'Paused', 1, 'b6874d66c', 'c649c6c59', False]
+['2026-12-30T07:20:16+00:00', 'Progressing', 2, 'b6874d66c', 'c649c6c59', False]
+['2026-12-30T07:20:25+00:00', 'Progressing', 3, 'b6874d66c', 'c649c6c59', False]
+['2026-12-30T07:20:38+00:00', 'Healthy', 4, 'b6874d66c', 'b6874d66c', False]
+['2026-12-30T07:20:41+00:00', 'Progressing', 0, '7949684d54', 'b6874d66c', False]
+['2026-12-30T07:20:44+00:00', 'Paused', 1, '7949684d54', 'b6874d66c', False]
+['2026-12-30T07:21:02+00:00', 'Degraded', 0, '7949684d54', 'b6874d66c', True]
+Traceback (most recent call last):
+    exercise("fault",promoted)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^
+    assert 0<counts[key]<sum(counts.values()) and not counts["transport error"],counts
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Counter({'healthy/200': 215, 'fault/503': 67, 'transport error': 1})

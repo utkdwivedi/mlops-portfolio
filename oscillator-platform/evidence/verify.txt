@@ -1,0 +1,30 @@
+{
+  "health": {
+    "status": "alive"
+  },
+  "ready": {
+    "status": "ready",
+    "model_version": "spring-1.0.0",
+    "sha256": "f336c229d886bb0f284c1c09951f7bd678f52d1a5038a37e93d0c847fbde3794",
+    "mlflow_run": "8ead1b638f54465aa3a4c7438f924d78",
+    "release": "1.1.0"
+  },
+  "request": {
+    "time_s": 1.25,
+    "damping_ratio": 0.2,
+    "omega_rad_s": 1.4
+  },
+  "response": {
+    "model_version": "spring-1.0.0",
+    "predictions": [
+      {
+        "displacement_m": 0.03819382190704346,
+        "velocity_m_s": -1.0085813999176025
+      }
+    ]
+  },
+  "out_of_domain": 422
+}
+validatingpolicy.policies.kyverno.io/oscillator-require-pinned-image unchanged
+Error from server: error when creating "gitops/policies/negative.yaml": admission webhook "vpol.validate.kyverno.svc-fail" denied the request: Policy oscillator-require-pinned-image failed: Oscillator needs explicit image versions or SHA256 digests.
+pod/policy-negative-test created (server dry run)

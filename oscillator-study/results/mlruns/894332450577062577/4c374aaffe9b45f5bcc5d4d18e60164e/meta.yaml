@@ -1,0 +1,14 @@
+artifact_uri: file:./results/mlruns/894332450577062577/4c374aaffe9b45f5bcc5d4d18e60164e/artifacts
+end_time: 1798572253869
+entry_point_name: ''
+experiment_id: '894332450577062577'
+lifecycle_stage: active
+run_id: 4c374aaffe9b45f5bcc5d4d18e60164e
+run_name: run034
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798572251871
+status: 3
+tags: []
+user_id: local

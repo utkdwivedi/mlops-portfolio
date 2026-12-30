@@ -1,0 +1,35 @@
+=== RUN   TestSplitFiltersFromFlagEscapedAt
+=== RUN   TestSplitFiltersFromFlagEscapedAt/plain
+=== RUN   TestSplitFiltersFromFlagEscapedAt/no_filter
+    filter_test.go:46: 
+        	Error Trace:	/var/tmp/osc-phase3-9302/phase6/escape/cmd/util/filter_test.go:46
+        	Error:      	Received unexpected error:
+        	            	invalid flag 'CONTACT=dev\@example.org' includes unescaped '@' but is missing a node filter (Escape literal '@' with '\')
+        	Test:       	TestSplitFiltersFromFlagEscapedAt/no_filter
+=== RUN   TestSplitFiltersFromFlagEscapedAt/several_literals
+    filter_test.go:46: 
+        	Error Trace:	/var/tmp/osc-phase3-9302/phase6/escape/cmd/util/filter_test.go:46
+        	Error:      	Received unexpected error:
+        	            	invalid flag 'TAG=a\@b\@c' includes unescaped '@' but is missing a node filter (Escape literal '@' with '\')
+        	Test:       	TestSplitFiltersFromFlagEscapedAt/several_literals
+=== RUN   TestSplitFiltersFromFlagEscapedAt/final_literal
+    filter_test.go:46: 
+        	Error Trace:	/var/tmp/osc-phase3-9302/phase6/escape/cmd/util/filter_test.go:46
+        	Error:      	Received unexpected error:
+        	            	invalid flag 'TAG=end\@' includes unescaped '@' but is missing a node filter (Escape literal '@' with '\')
+        	Test:       	TestSplitFiltersFromFlagEscapedAt/final_literal
+=== RUN   TestSplitFiltersFromFlagEscapedAt/with_filters
+=== RUN   TestSplitFiltersFromFlagEscapedAt/escaped_backslash
+time="2026-12-30T07:49:54Z" level=warning msg="The part 'TAG=a\\' of the flag input 'TAG=a\\\\@server:0' ends with a double backslash, so we assume you want to escape the backslash before the '@'. That's the only time we do this."
+=== RUN   TestSplitFiltersFromFlagEscapedAt/multiple_separators
+--- FAIL: TestSplitFiltersFromFlagEscapedAt (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/plain (0.00s)
+    --- FAIL: TestSplitFiltersFromFlagEscapedAt/no_filter (0.00s)
+    --- FAIL: TestSplitFiltersFromFlagEscapedAt/several_literals (0.00s)
+    --- FAIL: TestSplitFiltersFromFlagEscapedAt/final_literal (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/with_filters (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/escaped_backslash (0.00s)
+    --- PASS: TestSplitFiltersFromFlagEscapedAt/multiple_separators (0.00s)
+FAIL
+FAIL	github.com/k3d-io/k3d/v5/cmd/util	0.010s
+FAIL

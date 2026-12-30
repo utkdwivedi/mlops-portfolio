@@ -1,0 +1,154 @@
+{
+  "host": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "cpu_threads": 12,
+  "memory_kib": 7994120,
+  "k6": "grafana/k6@sha256:3ddc8b1a33a2c3d8edc6e99b6a762ae36cba08788463458f5e6a7703e14eb77d",
+  "runs": [
+    {
+      "name": "warmup",
+      "started": "2026-12-30T07:16:50Z",
+      "ended": "2026-12-30T07:17:06Z",
+      "image": "localhost:15050/oscillator:1.2.0",
+      "replicas": 2,
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "384Mi"
+        },
+        "requests": {
+          "cpu": "75m",
+          "memory": "96Mi"
+        }
+      },
+      "requested_rps": 100,
+      "seconds": 15,
+      "requests": 1501,
+      "achieved_rps": 100.042,
+      "dropped": 0,
+      "http_errors": 0,
+      "failed_checks": 0,
+      "p50_ms": 2.0823,
+      "p95_ms": 2.5407,
+      "p99_ms": 3.1695,
+      "passed": true,
+      "sample_sha256": "095ac00fbe37a84b761307357c9599f475b5261332e24164ff05d07720444d71"
+    },
+    {
+      "name": "target",
+      "started": "2026-12-30T07:17:06Z",
+      "ended": "2026-12-30T07:27:07Z",
+      "image": "localhost:15050/oscillator:1.2.0",
+      "replicas": 2,
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "384Mi"
+        },
+        "requests": {
+          "cpu": "75m",
+          "memory": "96Mi"
+        }
+      },
+      "requested_rps": 200,
+      "seconds": 600,
+      "requests": 120000,
+      "achieved_rps": 199.9995,
+      "dropped": 0,
+      "http_errors": 0,
+      "failed_checks": 0,
+      "p50_ms": 2.0126,
+      "p95_ms": 2.9947,
+      "p99_ms": 4.0005,
+      "passed": true,
+      "sample_sha256": "aeb2a9e5b8bf1c01cd4276eb84bef69ea8b21f134d11f09907ff1804e5986f03"
+    },
+    {
+      "name": "probe400",
+      "started": "2026-12-30T07:27:39Z",
+      "ended": "2026-12-30T07:28:10Z",
+      "image": "localhost:15050/oscillator:1.2.0",
+      "replicas": 2,
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "384Mi"
+        },
+        "requests": {
+          "cpu": "75m",
+          "memory": "96Mi"
+        }
+      },
+      "requested_rps": 400,
+      "seconds": 30,
+      "requests": 12001,
+      "achieved_rps": 399.9936,
+      "dropped": 0,
+      "http_errors": 0,
+      "failed_checks": 0,
+      "p50_ms": 1.8928,
+      "p95_ms": 2.9781,
+      "p99_ms": 4.8443,
+      "passed": true,
+      "sample_sha256": "b5bb8b69f32fdd484592435b61f7e496b8e1e25a3622db9bdf832c8dda053737"
+    },
+    {
+      "name": "probe700",
+      "started": "2026-12-30T07:28:11Z",
+      "ended": "2026-12-30T07:28:41Z",
+      "image": "localhost:15050/oscillator:1.2.0",
+      "replicas": 2,
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "384Mi"
+        },
+        "requests": {
+          "cpu": "75m",
+          "memory": "96Mi"
+        }
+      },
+      "requested_rps": 700,
+      "seconds": 30,
+      "requests": 20910,
+      "achieved_rps": 696.9422,
+      "dropped": 90,
+      "http_errors": 0,
+      "failed_checks": 0,
+      "p50_ms": 3.2468,
+      "p95_ms": 99.9744,
+      "p99_ms": 136.6819,
+      "passed": false,
+      "sample_sha256": "b853fd8f09f749e9a823820c471a1ee70379961a0532ce8f72d0fc0d216a750c"
+    },
+    {
+      "name": "probe550",
+      "started": "2026-12-30T07:28:48Z",
+      "ended": "2026-12-30T07:29:19Z",
+      "image": "localhost:15050/oscillator:1.2.0",
+      "replicas": 2,
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "384Mi"
+        },
+        "requests": {
+          "cpu": "75m",
+          "memory": "96Mi"
+        }
+      },
+      "requested_rps": 550,
+      "seconds": 30,
+      "requests": 16501,
+      "achieved_rps": 549.9702,
+      "dropped": 0,
+      "http_errors": 0,
+      "failed_checks": 0,
+      "p50_ms": 1.7753,
+      "p95_ms": 3.4474,
+      "p99_ms": 5.4965,
+      "passed": true,
+      "sample_sha256": "07c2d709888847770bbeb631b77e33703b916971c28455845f4cb95679b20589"
+    }
+  ],
+  "archive_sha256": "dbc1c14b2c8554792eecac0d7335a48364c507b390c613492bd742a5d0ba0580"
+}

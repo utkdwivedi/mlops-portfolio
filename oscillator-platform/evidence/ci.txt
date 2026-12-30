@@ -1,0 +1,10 @@
+Verified ONNX for MLflow run 8ead1b638f54465aa3a4c7438f924d78
+--- PASS: TestPredict (0.01s)
+PASS
+ok  	oscillator/client	0.008s
+1 chart(s) linted, 0 chart(s) failed
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+17 passed, 1 warning in 0.72s
+sha256:36e258ad0e3758a940a1e42cf679003898ae5f76bcf9bf88f574ba5dbc0179db
+2026-12-29T19:55:14Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-29T19:55:17Z	INFO	[vuln] Vulnerability scanning is enabled

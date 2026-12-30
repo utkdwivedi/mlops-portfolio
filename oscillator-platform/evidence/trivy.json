@@ -1,0 +1,48 @@
+{
+  "tool": "Trivy 0.77.0",
+  "filter": "HIGH,CRITICAL with fixes; vulnerability scanner only",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-30T13:11:29.613541102Z",
+    "UpdatedAt": "2026-12-29T13:11:29.613541533Z",
+    "DownloadedAt": "2026-12-29T19:42:12.032734029Z"
+  },
+  "images": {
+    "1.1.0": {
+      "artifact": "localhost:15050/oscillator:1.1.0",
+      "repoDigests": [
+        "oscillator@sha256:836eae8588eba0d6085934ec6a2b449fc2fc539c20247b3dbaf4d01efb5ff4e4",
+        "localhost:15050/oscillator@sha256:836eae8588eba0d6085934ec6a2b449fc2fc539c20247b3dbaf4d01efb5ff4e4"
+      ],
+      "imageID": "sha256:836eae8588eba0d6085934ec6a2b449fc2fc539c20247b3dbaf4d01efb5ff4e4",
+      "targets": [
+        {
+          "name": "localhost:15050/oscillator:1.1.0 (debian 13.8)",
+          "count": 0
+        },
+        {
+          "name": "Python",
+          "count": 0
+        }
+      ]
+    },
+    "1.1.1": {
+      "artifact": "localhost:15050/oscillator:1.1.1",
+      "repoDigests": [
+        "oscillator@sha256:7b05f5a284f3410a79622890be96c5f519a3f679aff3b7e4344a24a774f0a3c5",
+        "localhost:15050/oscillator@sha256:7b05f5a284f3410a79622890be96c5f519a3f679aff3b7e4344a24a774f0a3c5"
+      ],
+      "imageID": "sha256:7b05f5a284f3410a79622890be96c5f519a3f679aff3b7e4344a24a774f0a3c5",
+      "targets": [
+        {
+          "name": "localhost:15050/oscillator:1.1.1 (debian 13.8)",
+          "count": 0
+        },
+        {
+          "name": "Python",
+          "count": 0
+        }
+      ]
+    }
+  }
+}

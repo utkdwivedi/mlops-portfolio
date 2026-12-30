@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "seed": 20261230,
+  "source_sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+  "workbook_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "split": "First of 5 shuffled stratified group folds is locked for testing. Identical financial feature profiles share one group. Each source ID must occur exactly once.",
+  "n_splits": 5,
+  "cv_seed": 20261231,
+  "excluded": [
+    "ID",
+    "SEX",
+    "AGE",
+    "MARRIAGE",
+    "EDUCATION"
+  ],
+  "positive_class": 1,
+  "selection": "Highest mean validation average precision, then mean ROC-AUC, then alphabetical candidate name.",
+  "candidates": [
+    "logistic",
+    "logistic_ros",
+    "xgboost",
+    "xgboost_ros"
+  ],
+  "logistic": {
+    "C": 1,
+    "solver": "lbfgs",
+    "max_iter": 2000
+  },
+  "xgboost": {
+    "n_estimators": 220,
+    "max_depth": 4,
+    "learning_rate": 0.045,
+    "min_child_weight": 8,
+    "reg_lambda": 3,
+    "subsample": 0.9,
+    "colsample_bytree": 0.9,
+    "tree_method": "hist",
+    "n_jobs": 2,
+    "objective": "binary:logistic",
+    "eval_metric": "logloss"
+  },
+  "oversampling_ratio": 0.6,
+  "precision_floor": 0.4,
+  "threshold": "Maximize recall on pooled out-of-fold scores at or above the precision floor, then prefer higher precision and higher cutoff. Classify score >= cutoff.",
+  "test": "One locked model on the outer fold. Compare 0.50 and frozen cutoff on the same scores. No refit after evaluation."
+}
